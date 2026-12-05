@@ -1,0 +1,26 @@
+Mit "thrust" wird der aktuelle Schub der einzelnen Triebwerkstypen angezeigt.
+
+[code]thrust[/code]
+
+[previewimg=17444488;sizeFull,floatLeft;2019-12-22-20-41-35-051.jpg][/previewimg]
+
+Dabei bezeichnet die Direction die Richtung in der die Triebwerke feuern. Also "Downward" ist dann der Auftrieb. Das Kürzel in eckigen Klammern kann hier auch in der "sort" Option benutzt werden um die Anzeige neu zu sortieren bzw. nur bestimmte anzuzeigen. Die Kürzel müssen direkt hintereinander geschrieben werden.
+
+[code]thrust(sort y-z+z-)[/code]
+
+Es werden Blöcke für jede Art von Triebwerken angezeigt (Ion, Atmo etc.). Mit der Option "summary" wird der Schub von allen Triebwerken zusammengerechnet.
+
+[code]thrust(summary)[/code]
+
+"thrust_e" zeigt die Triebwerkseffizienz, die Atmotriebwerke z.B. funktionieren nur in der Atmosphäre und je höher man kommt desto geringer ist die Effizienz der Atmos.
+
+Die Triebwerke können auf Planeten nur bis zu einer bestimmten Masse das Schiff in der Luft halten. Damit man den Punkt nicht verpasst bei welcher das Schiff nicht mehr in Schwebe bleibt gibt es das "thrust_w" Kommando. Hier kann ebenfalls über "sort xx" die Anzeige beeinflusst werden.
+Die Einheit ist hier Kilogramm und ein Prozentwert größer 100% zeigt an das das Gewicht in die entsprechende Richtung gehalten werden kann.
+
+[code]
+thrust_e
+thrust_w
+[/code]
+
+[previewimg=17444633;sizeFull,floatLeft;2019-12-22-20-43-44-898.jpg][/previewimg]
+

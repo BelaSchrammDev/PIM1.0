@@ -1,0 +1,100 @@
+[previewimg=16157394;sizeFull,floatLeft;2018-11-25-20-02-41-675.jpg][/previewimg]
+
+Ein Terminal ist ein LCD mit einem Menü, das über ein Button-Panel bedient wird. Auf der Basis lassen sich mehrere Terminals verteilen, zum Beispiel an den Landeplätzen, im Maschinenraum oder im Lager, so dass man die benötigten Informationen genau dort schnell abrufen kann, wo man gerade ist.
+
+[h3]Einrichten[/h3]
+Um ein LCD zum Terminal zu machen, seinen Namen so ergänzen:
+[code]... (sms,terminal:A1)[/code]
+A1 ist die ID des Terminals: ein kurzer, frei wählbarer Name (Groß- und Kleinschreibung spielt keine Rolle). Über sie findet das Button-Panel das Terminal, deshalb darf jede ID nur einmal vorkommen. Um die bereits vergebenen IDs zu sehen, im Suchfeld des Terminal-Bildschirms "sms,terminal" eingeben.
+
+[previewimg=17397515;sizeFull,floatLeft;2019-12-16-22-37-57-370.jpg][/previewimg]
+
+[h3]Zwei Arten von Menüs[/h3]
+Die CustomData des Terminal-LCDs enthält eine Zeile "menu=". Dort wird das Menü des Terminals gewählt:
+[table]
+    [tr]
+        [th]menu=[/th]
+        [th]Menü[/th]
+    [/tr]
+    [tr]
+        [td]defaultextended[/td]
+        [td]Das erweiterte Standardmenü (neue Terminals starten damit)[/td]
+    [/tr]
+    [tr]
+        [td]default[/td]
+        [td]Das klassische Standardmenü[/td]
+    [/tr]
+    [tr]
+        [td]copydefaultextended / copydefault[/td]
+        [td]Kopiert das Standardmenü in die CustomData, damit es geändert werden kann (danach steht dort customextended / custom)[/td]
+    [/tr]
+    [tr]
+        [td]customextended / custom[/td]
+        [td]Ein eigenes Menü unterhalb der Zeile "Menudefinition for custommenus" (siehe "Terminal-Menüs")[/td]
+    [/tr]
+    [tr]
+        [td]die ID eines anderen Terminals, z. B. B2[/td]
+        [td]Verwendet das Menü dieses Terminals (danach steht dort "MenuClone from terminal B2")[/td]
+    [/tr]
+[/table]
+
+[b]Das erweiterte Menü[/b] hat Untermenüs und beliebig viele Einträge. Es braucht 4 Buttons: up, down, ok und back. Der erste Druck öffnet das Menü, es füllt dann das ganze LCD:
+[list]
+    [*]up / down: bewegt den Cursor (">")
+    [*]ok auf einem Untermenü ("+"): öffnet es, der Cursor springt auf seinen ersten Eintrag; ok auf einem offenen Untermenü ("-") schließt es
+    [*]ok auf einer Seite oder einer Aktion: das Menü schließt sich und die Seite erscheint (bzw. die Aktion wird ausgeführt)
+    [*]back: schließt das offene Untermenü; ganz oben schließt es das Menü
+[/list]
+Beim nächsten Öffnen sieht das Menü so aus, wie man es verlassen hat.
+
+[b]Das klassische Menü[/b] zeigt seine 4 Einträge rechts auf dem LCD, neben den 4 Buttons; jeder Button ruft den Eintrag daneben direkt auf.
+
+[h3]Das Button-Panel einrichten[/h3]
+Jeden Button auf "Programmierbarer Block, auf dem SMS läuft -> Ausführen" mit einem dieser Argumente setzen:
+[table]
+    [tr]
+        [th]Button[/th]
+        [th]erweitertes Menü[/th]
+        [th]klassisches Menü[/th]
+    [/tr]
+    [tr]
+        [td]1[/td]
+        [td]A1:up[/td]
+        [td]A1:1[/td]
+    [/tr]
+    [tr]
+        [td]2[/td]
+        [td]A1:down[/td]
+        [td]A1:2[/td]
+    [/tr]
+    [tr]
+        [td]3[/td]
+        [td]A1:ok[/td]
+        [td]A1:3[/td]
+    [/tr]
+    [tr]
+        [td]4[/td]
+        [td]A1:back[/td]
+        [td]A1:4[/td]
+    [/tr]
+[/table]
+Laufen mehrere SMS auf dem Konstrukt, kann jeder ihrer PBs verwendet werden: eine Standby-SMS gibt den Button an den Master weiter.
+Passt ein Button nicht zum Menü des Terminals (zum Beispiel A1:1 bei einem erweiterten Menü), zeigt die Titelzeile des Terminals, welche Buttons zu verwenden sind.
+
+[h3]Rückkehr zur Hauptseite[/h3]
+Nach einer bestimmten Zeit ohne Button-Druck (Standard 120 s) kehrt das Terminal zu seiner Hauptseite zurück und schließt das erweiterte Menü. Die Zeit lässt sich für alle Terminals in den CustomData des PBs ändern:
+[code]
+  / s until terminals return to the main page (and close the extended menu), 0 = never
+KeepMenuToReturn=120
+[/code]
+oder für ein einzelnes Terminal in seinem Namen:
+[code]... (sms,terminal:A1,keepmenu:60)[/code]
+Der Wert 0 bedeutet: nie zurückkehren.
+
+[h3]Titelzeile und Hauptseite[/h3]
+Die Titelzeile der Terminals (von den Standardmenüs verwendet) wird in den CustomData des PBs eingestellt:
+[code]
+TerminalHeadLine=@maingridname,,<,Welcome to SMS Terminal,>,,@time,/,@date
+[/code]
+Sie funktioniert wie "writex" (siehe dort), @maingridname, @time und @date werden durch den Namen des Haupt-Grids, die Uhrzeit und das Datum ersetzt.
+Um die Hauptseite oder eine andere Seite des Menüs zu ändern, das Standardmenü mit "copydefaultextended" (oder "copydefault") kopieren und in den CustomData des Terminals ändern, siehe "Terminal-Menüs".

@@ -1,0 +1,92 @@
+"inventory" shows the items in the inventories of the construct. With the options you choose which items are shown.
+
+[h3]Categories[/h3]
+[table]
+    [tr]
+        [th]Option[/th]
+        [th]Items[/th]
+    [/tr]
+    [tr][td]ore[/td][td]Ores[/td][/tr]
+    [tr][td]ingot[/td][td]Ingots[/td][/tr]
+    [tr][td]component[/td][td]Components[/td][/tr]
+    [tr][td]ammo[/td][td]Ammunition[/td][/tr]
+    [tr][td]tools[/td][td]Tools[/td][/tr]
+    [tr][td]weapons[/td][td]Hand weapons[/td][/tr]
+    [tr][td]h-bottles[/td][td]Hydrogen bottles[/td][/tr]
+    [tr][td]o-bottles[/td][td]Oxygen bottles[/td][/tr]
+    [tr][td]kits[/td][td]Medical and power kits[/td][/tr]
+    [tr][td]datapads[/td][td]Datapads[/td][/tr]
+    [tr][td]cash[/td][td]Space credits[/td][/tr]
+    [tr][td]food[/td][td]Food[/td][/tr]
+    [tr][td]seeds[/td][td]Seeds[/td][/tr]
+    [tr][td]crushed, purified, oil[/td][td]Items of mods (e.g. Industrial Overhaul)[/td][/tr]
+[/table]
+Items of mods are only known if the mod is switched on in the CustomData of the PB, for example:
+[code]
+DailyNeedsSurvivalMod=True
+[/code]
+
+[h3]Several categories, all and exclusions[/h3]
+Several categories are possible, they are shown in the order of the options:
+[code]inventory(ore,ingot)[/code]
+[previewimg=16809926;sizeFull,floatLeft;2019-08-29-20-52-07-992.png][/previewimg]
+...or...
+[code]inventory(ingot,ore)[/code]
+[previewimg=16809930;sizeFull,floatLeft;2019-08-29-20-52-25-370.png][/previewimg]
+That works too, even if it does not make sense:
+[code]inventory(cash,cash,cash)[/code]
+[previewimg=16809951;sizeFull,floatLeft;2019-08-29-23-16-55-475.png][/previewimg]
+
+"all" shows all items. The same happens if no category is given at all, for example with "inventory" or "inventory(fillbar,sort)".
+[code]inventory(all)[/code]
+[previewimg=16809906;sizeFull,floatLeft;2019-08-29-20-51-15-842.png][/previewimg]
+A category with a leading "-" is left out, for example everything except ores and ingots:
+[code]inventory(-ore,-ingot)[/code]
+
+There are also two options that combine categories in one list:
+[table]
+    [tr]
+        [th]Option[/th]
+        [th]Items[/th]
+    [/tr]
+    [tr][td]bottles[/td][td]Hydrogen and oxygen bottles[/td][/tr]
+    [tr][td]utils[/td][td]Tools, hand weapons, bottles, datapads and kits[/td][/tr]
+[/table]
+
+[h3]Without grouping[/h3]
+With the option "block" all items are shown in one list instead of one list per category.
+Example, without and with "block":
+[code]inventory(h-bottles,o-bottles)[/code]
+[previewimg=16809959;sizeFull,floatLeft;2019-08-29-23-19-53-926.png][/previewimg]
+[code]inventory(h-bottles,o-bottles,block)[/code]
+[previewimg=16809961;sizeFull,floatLeft;2019-08-29-23-20-09-744.png][/previewimg]
+
+[h3]Fill bars and items that ran out[/h3]
+"fillbar" shows a bar for each item, "zero" also shows the items you have none of:
+[code]inventory(component,fillbar,zero)[/code]
+[previewimg=18192113;sizeFull,floatLeft;2020-03-10-21-40-51-200.jpg][/previewimg]
+This gives a good overview, and you see at once when something runs out. It works with all categories.
+The bar is full at the amount set for the item in the CustomData of the PB (the item list at the end, "type=max amount").
+
+[h3]Production (with PIM)[/h3]
+"assembly" also shows how many of each item are being produced at the moment. This needs my script PIM (v1.2) on the same construct.
+
+[h3]Choosing the columns[/h3]
+With "table" only the columns named in the options are shown, in this order:
+[table]
+    [tr]
+        [th]Column[/th]
+        [th]Shows[/th]
+    [/tr]
+    [tr][td]name[/td][td]The name of the item[/td][/tr]
+    [tr][td]amount[/td][td]The amount[/td][/tr]
+    [tr][td]max[/td][td]The amount set as maximum (for the bar)[/td][/tr]
+    [tr][td]fillbar[/td][td]The bar[/td][/tr]
+    [tr][td]ratio[/td][td]Amount in percent of the maximum[/td][/tr]
+    [tr][td]volume[/td][td]The volume[/td][/tr]
+    [tr][td]mass[/td][td]The mass[/td][/tr]
+    [tr][td]assembly[/td][td]In production (with PIM)[/td][/tr]
+[/table]
+Example for components:
+[code]inventory(component,table,name,amount,mass,volume,zero)[/code]
+[previewimg=22640488;sizeOriginal,floatLeft;massvolume.jpg][/previewimg]

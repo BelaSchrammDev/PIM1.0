@@ -1,0 +1,91 @@
+"energy" shows the power of all blocks, "energy_p" only the power producers.
+[code]energy
+energy_p[/code]
+
+[h3]The 4 kinds of values[/h3]
+[table]
+    [tr]
+        [th]Option[/th]
+        [th]Shows[/th]
+    [/tr]
+    [tr]
+        [td]stored[/td]
+        [td]The stored energy (batteries, ...)[/td]
+    [/tr]
+    [tr]
+        [td]available[/td]
+        [td]The power the producers could deliver at the moment[/td]
+    [/tr]
+    [tr]
+        [td]output[/td]
+        [td]The power the producers actually deliver[/td]
+    [/tr]
+    [tr]
+        [td]consumption[/td]
+        [td]The power the consumers use[/td]
+    [/tr]
+[/table]
+
+[b]The difference between "available" and "output":[/b]
+A wind turbine can deliver up to 400 kW. Depending on where it stands (height and free space around it), it may only be able to deliver 330 kW at the moment: that is "available" (82.5 %). "output" is what it actually feeds into the grid, for example 33 kW of the 330 kW (10 %).
+Another example: 10 large batteries can deliver up to 120 MW. If 2 of them are switched off, "available" is only 96 MW (80 %). What they actually deliver ("output") depends on the consumers.
+So reactors that are switched off always have 0 kW (0 %) "available".
+
+[h3]energy[/h3]
+Without options all 4 kinds are shown:
+[code]
+line(*)
+energy(sort)[/code]
+[previewimg=16883577;sizeFull,floatLeft;2019-10-10-19-19-33-192.png][/previewimg]
+
+Only the consumers:
+[code]energy(sort,consumption)[/code]
+[previewimg=16883575;sizeFull,floatLeft;2019-10-10-19-29-32-072.png][/previewimg]
+
+Output and stored energy, in this order (the kinds are shown in the order of the options):
+[code]energy(sort,output,stored)[/code]
+[previewimg=16883573;sizeFull,floatLeft;2019-10-10-19-33-02-928.png][/previewimg]
+
+With "table" the values are shown in a table:
+[code]energy(style 4,sort,output,stored,table)[/code]
+[previewimg=16883571;sizeFull,floatLeft;2019-10-10-19-34-59-230.png][/previewimg]
+
+"gridname" works here too:
+[code]energy(style 3,sort,table,stored,available,output,gridname)[/code]
+[previewimg=16883582;sizeFull,floatLeft;2019-10-10-18-58-26-882.png][/previewimg]
+
+[h3]energy_p[/h3]
+"energy_p" shows only the power producers, always in the same order (solar panels, wind turbines, hydrogen engines, reactors, batteries) and with a total at the end. The idea comes from the "power" command of MMaster's Automatic LCDs, maybe you like this overview better.
+[code]energy_p(style 4)[/code]
+[previewimg=16883570;sizeFull,floatLeft;2019-10-10-19-42-41-634.png][/previewimg]
+
+As a table:
+[code]energy_p(table)[/code]
+[previewimg=16883562;sizeFull,floatLeft;2019-10-10-19-45-36-447.png][/previewimg]
+
+[b]Tip:[/b] "style 3" and "style 4" with all 4 kinds only fit on wide LCDs, otherwise the table is not shown correctly.
+
+[h3]energy_r[/h3]
+"energy_r" shows in one line how long the stored energy will last at the current consumption, similar to the "powertime" command of MMaster's Automatic LCDs. It has no options.
+[code]energy_r[/code]
+
+[h3]Energy of single blocks[/h3]
+For the block lists, "energy" is an option: it shows all power values of each block.
+[code]jumpdrives(energy)[/code]
+[previewimg=17444928;sizeFull,floatLeft;2019-12-16-22-54-30-335.jpg][/previewimg]
+
+[code]batterys(energy)[/code]
+[previewimg=17444933;sizeFull,floatLeft;2019-12-16-22-53-01-516.jpg][/previewimg]
+
+The 4 kinds above choose which values are shown:
+[code]batterys(energy,consumption)[/code]
+[previewimg=17444941;sizeFull,floatLeft;2019-12-16-22-54-03-488.jpg][/previewimg]
+
+"onoff" additionally (or alone) shows whether a block is on or off.
+With "energy":
+[code]jumpdrives(energy,onoff)[/code]
+[previewimg=17444947;sizeFull,floatLeft;2019-12-16-22-54-46-749.jpg][/previewimg]
+
+"onoff" alone:
+[code]refinerys(onoff)[/code]
+[previewimg=17444959;sizeFull,floatLeft;2019-12-16-22-55-23-290.jpg][/previewimg]

@@ -1,0 +1,24 @@
+These commands show the thrusters of the ship (the grid of the programmable block that runs SMS). They only work in the ship modes, not in STATION mode (see "Script mode").
+
+[h3]thrust[/h3]
+"thrust" shows the current thrust per direction, one block for each type of thruster (Ion, Atmo, Hydro and the Azimuth thrusters of the mod).
+[code]thrust[/code]
+[previewimg=17444985;sizeFull,floatLeft;2019-12-22-20-41-35-051.jpg][/previewimg]
+
+The direction is the direction in which the thrusters fire, so "Downward" is the lift.
+The short name in square brackets (for example [Y-]) can be used with the option "sort" to change the order or to show only some directions. Write the short names directly one after the other:
+[code]thrust(sort y-z+z-)[/code]
+
+With the option "summary", the thrust of all thrusters is added up instead of one block per type:
+[code]thrust(summary)[/code]
+
+[h3]thrust_e[/h3]
+"thrust_e" shows the efficiency of the thrusters. Atmospheric thrusters, for example, only work in the atmosphere, and the higher you fly, the lower their efficiency.
+
+[h3]thrust_w[/h3]
+On a planet, the thrusters can only keep the ship in the air up to a certain mass. So that you notice in time when the ship can no longer hover, there is "thrust_w". It shows per direction the mass in kilograms the thrusters can hold; a value above 100 % means that the ship can be held in this direction. "sort" works here too.
+[code]
+thrust_e
+thrust_w
+[/code]
+[previewimg=17444996;sizeFull,floatLeft;2019-12-22-20-43-44-898.jpg][/previewimg]

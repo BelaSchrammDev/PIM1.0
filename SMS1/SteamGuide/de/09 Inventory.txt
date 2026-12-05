@@ -1,0 +1,92 @@
+"inventory" zeigt die Gegenstände in den Inventaren des Konstrukts. Mit den Optionen wird gewählt, welche Gegenstände angezeigt werden.
+
+[h3]Kategorien[/h3]
+[table]
+    [tr]
+        [th]Option[/th]
+        [th]Gegenstände[/th]
+    [/tr]
+    [tr][td]ore[/td][td]Erze[/td][/tr]
+    [tr][td]ingot[/td][td]Barren[/td][/tr]
+    [tr][td]component[/td][td]Komponenten[/td][/tr]
+    [tr][td]ammo[/td][td]Munition[/td][/tr]
+    [tr][td]tools[/td][td]Werkzeuge[/td][/tr]
+    [tr][td]weapons[/td][td]Handwaffen[/td][/tr]
+    [tr][td]h-bottles[/td][td]Wasserstoffflaschen[/td][/tr]
+    [tr][td]o-bottles[/td][td]Sauerstoffflaschen[/td][/tr]
+    [tr][td]kits[/td][td]Medizin- und Energiekits[/td][/tr]
+    [tr][td]datapads[/td][td]Datenpads[/td][/tr]
+    [tr][td]cash[/td][td]Space Credits[/td][/tr]
+    [tr][td]food[/td][td]Nahrung[/td][/tr]
+    [tr][td]seeds[/td][td]Samen[/td][/tr]
+    [tr][td]crushed, purified, oil[/td][td]Gegenstände der Industrial Overhaul Mod[/td][/tr]
+[/table]
+Gegenstände von Mods sind nur bekannt, wenn die Mod in den CustomData des PBs eingeschaltet ist, zum Beispiel:
+[code]
+DailyNeedsSurvivalMod=True
+[/code]
+
+[h3]Mehrere Kategorien, alle und Ausschlüsse[/h3]
+Mehrere Kategorien sind möglich, sie werden in der Reihenfolge der Optionen angezeigt:
+[code]inventory(ore,ingot)[/code]
+[previewimg=16541963;sizeFull,floatLeft;2019-08-29-20-52-07-992.png][/previewimg]
+...oder...
+[code]inventory(ingot,ore)[/code]
+[previewimg=16541966;sizeFull,floatLeft;2019-08-29-20-52-25-370.png][/previewimg]
+Das geht auch, selbst wenn es keinen Sinn ergibt:
+[code]inventory(cash,cash,cash)[/code]
+[previewimg=16542005;sizeFull,floatLeft;2019-08-29-23-16-55-475.png][/previewimg]
+
+"all" zeigt alle Gegenstände. Dasselbe passiert, wenn gar keine Kategorie angegeben ist, zum Beispiel bei "inventory" oder "inventory(fillbar,sort)".
+[code]inventory(all)[/code]
+[previewimg=16541952;sizeFull,floatLeft;2019-08-29-20-51-44-257.png][/previewimg]
+Eine Kategorie mit vorangestelltem "-" wird weggelassen, zum Beispiel alles außer Erzen und Barren:
+[code]inventory(-ore,-ingot)[/code]
+
+Außerdem gibt es zwei Optionen, die Kategorien in einer Liste zusammenfassen:
+[table]
+    [tr]
+        [th]Option[/th]
+        [th]Gegenstände[/th]
+    [/tr]
+    [tr][td]bottles[/td][td]Wasserstoff- und Sauerstoffflaschen[/td][/tr]
+    [tr][td]utils[/td][td]Werkzeuge, Handwaffen, Flaschen, Datenpads und Kits[/td][/tr]
+[/table]
+
+[h3]Ohne Gruppierung[/h3]
+Mit der Option "block" werden alle Gegenstände in einer Liste angezeigt statt in einer Liste pro Kategorie.
+Beispiel, ohne und mit "block":
+[code]inventory(h-bottles,o-bottles)[/code]
+[previewimg=16542023;sizeFull,floatLeft;2019-08-29-23-19-53-926.png][/previewimg]
+[code]inventory(h-bottles,o-bottles,block)[/code]
+[previewimg=16542027;sizeFull,floatLeft;2019-08-29-23-20-09-744.png][/previewimg]
+
+[h3]Füllbalken und aufgebrauchte Gegenstände[/h3]
+"fillbar" zeigt für jeden Gegenstand einen Balken, "zero" zeigt auch die Gegenstände, von denen nichts mehr da ist:
+[code]inventory(component,fillbar,zero)[/code]
+[previewimg=18192051;sizeFull,floatLeft;2020-03-10-21-40-51-200.jpg][/previewimg]
+Das gibt einen guten Überblick, und man sieht sofort, wenn etwas ausgeht. Es funktioniert mit allen Kategorien.
+Der Balken ist voll bei der Menge, die für den Gegenstand in den CustomData des PBs eingestellt ist (die Liste der Gegenstände am Ende, "typ=Höchstmenge").
+
+[h3]Produktion (mit PIM)[/h3]
+"assembly" zeigt zusätzlich, wie viele von jedem Gegenstand gerade produziert werden. Dafür muss mein Script PIM (v1.2) auf demselben Konstrukt laufen.
+
+[h3]Spalten wählen[/h3]
+Mit "table" werden nur die Spalten angezeigt, die in den Optionen stehen, in dieser Reihenfolge:
+[table]
+    [tr]
+        [th]Spalte[/th]
+        [th]Zeigt[/th]
+    [/tr]
+    [tr][td]name[/td][td]Den Namen des Gegenstands[/td][/tr]
+    [tr][td]amount[/td][td]Die Menge[/td][/tr]
+    [tr][td]max[/td][td]Die als Höchstmenge eingestellte Menge (für den Balken)[/td][/tr]
+    [tr][td]fillbar[/td][td]Den Balken[/td][/tr]
+    [tr][td]ratio[/td][td]Die Menge in Prozent der Höchstmenge[/td][/tr]
+    [tr][td]volume[/td][td]Das Volumen[/td][/tr]
+    [tr][td]mass[/td][td]Die Masse[/td][/tr]
+    [tr][td]assembly[/td][td]In Produktion (mit PIM)[/td][/tr]
+[/table]
+Beispiel für Komponenten:
+[code]inventory(component,table,name,amount,mass,volume,zero)[/code]
+[previewimg=22640445;sizeFull,floatLeft;massvolume.jpg][/previewimg]

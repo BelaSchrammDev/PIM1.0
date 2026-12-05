@@ -1,0 +1,60 @@
+Mit "writex" wird eigener Text auf einem LCD angezeigt. Der Text steht in runden Klammern und ist in Segmente aufgeteilt, getrennt durch Kommas. Leere Segmente (oder Segmente nur mit Leerzeichen) werden aufgefüllt, bis die Zeile voll ist.
+Beispiel:
+[code]writex(Links, ,Rechts)[/code]
+[previewimg=16102906;sizeFull,floatLeft;links rechts.jpg][/previewimg]
+
+Mehrere leere Segmente teilen sich den freien Platz zu gleichen Teilen, so lässt sich ein Text leicht zentrieren:
+[code]writex( ,<<< Zentrierter Text >>>, )[/code]
+[previewimg=16102958;sizeFull,floatLeft;zentrierter text.jpg][/previewimg]
+
+[h3]Felder[/h3]
+Ein Segment kann auch ein Feld sein: sein Name beginnt mit "@", und es zeigt einen Wert, der sich ändert.
+[table]
+    [tr]
+        [th]Feld[/th]
+        [th]Zeigt[/th]
+    [/tr]
+    [tr][td]@maingridname[/td][td]Den Namen des Grids, auf dem das Script läuft[/td][/tr]
+    [tr][td]@time[/td][td]Die aktuelle Uhrzeit[/td][/tr]
+    [tr][td]@date[/td][td]Das aktuelle Datum, amerikanisches Format[/td][/tr]
+    [tr][td]@dateger[/td][td]Das aktuelle Datum, deutsches Format[/td][/tr]
+    [tr][td]@fsMt[/td][td]Die Gesamtmasse des Schiffs[/td][/tr]
+    [tr][td]@fsMc[/td][td]Die Frachtmasse des Schiffs[/td][/tr]
+    [tr][td]@fsMb[/td][td]Die Masse des Schiffs ohne Fracht[/td][/tr]
+    [tr][td]@fgN[/td][td]Die natürliche Schwerkraft[/td][/tr]
+    [tr][td]@fgA[/td][td]Die künstliche Schwerkraft[/td][/tr]
+    [tr][td]@fChT[/td][td]Wie lange die gespeicherte Energie reicht (wie energy_r)[/td][/tr]
+[/table]
+Die ersten vier können groß oder klein geschrieben werden, die anderen genau wie angegeben.
+Beispiel:
+[code]writex(@time, ,@dateger)
+writex( ,Willkommen auf der,@maingridname, )[/code]
+[previewimg=16103092;sizeFull,floatLeft;willkommen.jpg][/previewimg]
+
+[h3]Breite eines Segments[/h3]
+Nach einem Segment kann seine Breite in runden Klammern angegeben werden:
+[table]
+    [tr]
+        [th]Breite[/th]
+        [th]Wirkung[/th]
+    [/tr]
+    [tr][td](filled)[/td][td]Das Segment füllt den freien Platz der Zeile[/td][/tr]
+    [tr][td](70%)[/td][td]Das Segment nimmt 70 % der Zeilenbreite ein[/td][/tr]
+    [tr][td](20)[/td][td]Eine feste Breite (ein Leerzeichen ist etwa 1,3 breit)[/td][/tr]
+    [tr][td](20 left)[/td][td]Ein Text in einem Segment fester Breite steht rechtsbündig, "left" setzt ihn linksbündig[/td][/tr]
+[/table]
+
+[h3]Linien aus einem Zeichen[/h3]
+"@" gefolgt von einem einzelnen Zeichen zeichnet eine Linie aus diesem Zeichen. Mit "(filled)" füllt sie den freien Platz:
+[code]writex(@=(filled),Reactors,@=(filled))
+reactors(style 3)[/code]
+[previewimg=16203321;sizeFull,floatLeft;2018-11-25-19-42-55-574.jpg][/previewimg]
+
+Eine Linie über 70 % der Breite, zentriert:
+[code]writex(,@=(70%),)[/code]
+
+[h3]line[/h3]
+"line" zeichnet eine Linie über die ganze Breite, mit "-" oder mit dem Zeichen in der Klammer:
+[code]line
+line(*)
+line(=)[/code]

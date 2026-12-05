@@ -1,0 +1,169 @@
+Ein Terminal kann ein eigenes Menü bekommen: in den CustomData des Terminal-LCDs "menu=customextended" (oder "menu=custom" für ein klassisches Menü) setzen und das Menü unterhalb der Zeile "Menudefinition for custommenus" schreiben. Am einfachsten beginnt man mit "menu=copydefaultextended" (oder "copydefault"): das kopiert das Standardmenü dorthin, und man ändert es.
+Das Menü wird bei jeder Änderung der CustomData neu eingelesen, das Script muss nicht neu gestartet werden.
+
+[h3]Die Regeln[/h3]
+[list]
+    [*]Ein Menü besteht aus Seiten (Sites). Jede Seite hat eine ID, einen Titel, Menüeinträge und einen Inhalt (Body): das, was auf dem LCD angezeigt wird.
+    [*]Die erste Seite ist die Hauptseite.
+    [*]Jede Anweisung beginnt mit "@" und steht in einer eigenen Zeile. Ihre Parameter stehen in Klammern, durch Kommas getrennt. Der letzte Parameter bekommt den Rest der Zeile, ein Text darf also Kommas enthalten.
+    [*]IDs können groß oder klein geschrieben werden.
+    [*]Zeilen, die mit "/" beginnen, sind Kommentare.
+[/list]
+
+[h3]Erweitertes Menü (menu=customextended)[/h3]
+[table]
+    [tr]
+        [th]Anweisung[/th]
+        [th]Bedeutung[/th]
+    [/tr]
+    [tr]
+        [td]@site(ID, Titel)[/td]
+        [td]Beginnt eine Seite[/td]
+    [/tr]
+    [tr]
+        [td]@link(ID, Text)[/td]
+        [td]Menüeintrag: zeigt die Seite ID; ohne Text wird der Titel der Seite verwendet[/td]
+    [/tr]
+    [tr]
+        [td]@submenu(ID, Text)[/td]
+        [td]Menüeintrag: öffnet die Einträge der Seite ID als Untermenü (die Seite selbst wird nicht angezeigt)[/td]
+    [/tr]
+    [tr]
+        [td]@action(ID, Text, Aktion, Blöcke)[/td]
+        [td]Menüeintrag: führt eine Aktion aus (siehe unten)[/td]
+    [/tr]
+    [tr]
+        [td]@title(Titelzeile)[/td]
+        [td]Innerhalb einer Seite: die Titelzeile dieser Seite; außerhalb: für die folgenden Seiten (wie TerminalHeadLine, siehe "Terminals")[/td]
+    [/tr]
+    [tr]
+        [td]@body[/td]
+        [td]Die folgenden Zeilen sind der Inhalt der Seite: dieselben Befehle wie für ein LCD (siehe "Befehle")[/td]
+    [/tr]
+    [tr]
+        [td]@end[/td]
+        [td]Beendet die Seite[/td]
+    [/tr]
+[/table]
+Eine Seite kann beides sein: ein Untermenü und eine Seite mit Inhalt. Dann bekommt das Untermenü als ersten Eintrag einen Link auf die eigene Seite, damit auch die Seite angezeigt werden kann.
+Beispiel:
+[code]
+@site(main, Hauptseite)
+  @link(main, Hauptseite)
+  @submenu(energy, Energie)
+  @action(lights, Hangarlicht an/aus, #blocks_on_off#, Hangar Lichter)
+@body
+inventory(sort,Ore,Ingot)
+@end
+
+@site(energy, Energie)
+  @link(energy, Übersicht)
+  @link(batteries)
+  @action(ctrl_ref, Alle Raffinerien steuern)
+@body
+energy(consumption)
+@end
+
+@site(batteries, Batterien)
+@body
+batterys(sort)
+@end
+[/code]
+
+[h3]Klassisches Menü (menu=custom)[/h3]
+[table]
+    [tr]
+        [th]Anweisung[/th]
+        [th]Bedeutung[/th]
+    [/tr]
+    [tr]
+        [td]@newsite(ID, Titel)[/td]
+        [td]Beginnt eine Seite[/td]
+    [/tr]
+    [tr]
+        [td]@menu(ID1, ID2, ID3, ID4)[/td]
+        [td]Die 4 Einträge auf den Buttons 1 bis 4: die ID einer Seite oder eines @command; ein leerer Platz lässt den Button frei[/td]
+    [/tr]
+    [tr]
+        [td]@command(ID, Text, Aktion, Blöcke)[/td]
+        [td]Definiert eine Aktion, meist am Anfang des Menüs (siehe unten)[/td]
+    [/tr]
+    [tr]
+        [td]@alternative(ID, Text)[/td]
+        [td]Innerhalb einer Seite: eine weitere ID für diese Seite mit eigenem Text (für einen @menu-Eintrag mit anderem Text)[/td]
+    [/tr]
+    [tr]
+        [td]@titleline(Titelzeile)[/td]
+        [td]Wie @title[/td]
+    [/tr]
+    [tr]
+        [td]@body[/td]
+        [td]Der Inhalt der Seite, wie oben[/td]
+    [/tr]
+    [tr]
+        [td]@endsite[/td]
+        [td]Beendet die Seite[/td]
+    [/tr]
+[/table]
+Die Texte des klassischen Menüs stehen neben den Buttons, ein Wort pro Zeile.
+Beispiel:
+[code]
+@command(lights, Hangarlicht, #blocks_on_off#, Hangar Lichter)
+
+@newsite(main, Hauptseite)
+  @menu(energy, , lights, )
+@body
+inventory(sort,Ore,Ingot)
+@endsite
+
+@newsite(energy, Energie)
+  @menu(main, , , )
+@body
+energy(consumption)
+@endsite
+[/code]
+Die beiden Arten nicht mischen: @menu in einem erweiterten Menü und @link, @submenu oder @action in einem klassischen Menü sind Fehler.
+
+[h3]Aktionen[/h3]
+Eine Aktion hat eine ID, einen Text, die Aktion und, bei den Block-Aktionen, den Namen eines Blocks oder einer Gruppe:
+[table]
+    [tr]
+        [th]Aktion[/th]
+        [th]Was sie tut[/th]
+    [/tr]
+    [tr]
+        [td]#blocks_on#[/td]
+        [td]Schaltet die Blöcke ein[/td]
+    [/tr]
+    [tr]
+        [td]#blocks_off#[/td]
+        [td]Schaltet die Blöcke aus[/td]
+    [/tr]
+    [tr]
+        [td]#blocks_on_off#[/td]
+        [td]Schaltet die Blöcke ein oder aus (umschalten)[/td]
+    [/tr]
+    [tr]
+        [td]#timer_start#[/td]
+        [td]Startet die Timer-Blöcke[/td]
+    [/tr]
+    [tr]
+        [td]ctrl_ref, ctrl_ass, ctrl_all[/td]
+        [td]PIM steuert die Raffinerien, die Montageanlagen oder beide (benötigt PIM v1.2)[/td]
+    [/tr]
+    [tr]
+        [td]noctrl_ref, noctrl_ass, noctrl_all[/td]
+        [td]PIM hört auf, sie zu steuern[/td]
+    [/tr]
+[/table]
+Bei den PIM-Aktionen ist die ID die Aktion, der dritte Parameter kann entfallen: [code]@action(ctrl_ref, Alle Raffinerien steuern)[/code]
+Eine Aktion, die bereits mit @command definiert ist (wie im Standardmenü), kann nur mit ihrer ID verwendet werden: [code]@action(ctrl_ref)[/code]
+
+[h3]Fehler[/h3]
+Enthält das Menü Fehler, zeigt die Titelzeile des Terminals "!! Menu error - see CustomData !!", und die Fehler stehen in den CustomData oberhalb der Menüdefinition:
+[list]
+    [*]unknown ID in SEITE: ein Eintrag verweist auf eine Seite oder Aktion, die es nicht gibt (der Eintrag entfällt)
+    [*]double site: ID: eine zweite Seite mit derselben ID (sie wird ignoriert)
+    [*]no @end: ID: eine Seite ist nicht abgeschlossen
+    [*]@menu in extended menu / @link/@submenu/@action in classic menu: die Anweisungen passen nicht zur Art des Menüs
+[/list]

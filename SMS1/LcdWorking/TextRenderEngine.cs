@@ -635,9 +635,13 @@ namespace IngameScript
                     blockItemList = new inventoryDisplayItems("Inventory");
                     idil.Add(blockItemList);
                 }
-                if (command.is_All || command.options.Count == 0)
+                // no category in the options (none, or only sort, fillbar, -ore ...): all
+                var hasCategory = false;
+                foreach (var o in command.options) if (o == "BOTTLES" || o == "UTILS" || (";" + InventoryCategories).Contains(";" + o + "=")) hasCategory = true;
+                if (command.is_All || !hasCategory)
                 {
-                    command.options.Add("ALL");
+                    // first: the loop adds all categories once and stops there (other options before it would add them again)
+                    command.options.Insert(0, "ALL");
                     command.is_All = true;
                 }
                 foreach (var bs in command.options)

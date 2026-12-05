@@ -1,0 +1,100 @@
+[previewimg=16809549;sizeFull,floatLeft;2018-11-25-20-02-41-675.jpg][/previewimg]
+
+A terminal is an LCD with a menu that you control with a button panel. You can place several terminals around your base, for example at the landing pads, in the engine room or in the storage, so you can quickly call up the information you need right where you are.
+
+[h3]Setup[/h3]
+To make an LCD a terminal, add this to its name:
+[code]... (sms,terminal:A1)[/code]
+A1 is the ID of the terminal: a short name of your choice (upper or lower case does not matter). The button panel uses it to find the terminal, so every ID may only be used once. To see the IDs already in use, enter "sms,terminal" in the search field of the terminal screen.
+
+[previewimg=17444769;sizeFull,floatLeft;2019-12-16-22-37-57-370.jpg][/previewimg]
+
+[h3]Two kinds of menus[/h3]
+The CustomData of the terminal LCD has a line "menu=". There you choose the menu of the terminal:
+[table]
+    [tr]
+        [th]menu=[/th]
+        [th]Menu[/th]
+    [/tr]
+    [tr]
+        [td]defaultextended[/td]
+        [td]The extended default menu (new terminals start with it)[/td]
+    [/tr]
+    [tr]
+        [td]default[/td]
+        [td]The classic default menu[/td]
+    [/tr]
+    [tr]
+        [td]copydefaultextended / copydefault[/td]
+        [td]Copies the default menu into the CustomData, so you can change it (it then shows customextended / custom)[/td]
+    [/tr]
+    [tr]
+        [td]customextended / custom[/td]
+        [td]Your own menu below the line "Menudefinition for custommenus" (see "Terminal menus")[/td]
+    [/tr]
+    [tr]
+        [td]the ID of another terminal, e.g. B2[/td]
+        [td]Uses the menu of that terminal (it then shows "MenuClone from terminal B2")[/td]
+    [/tr]
+[/table]
+
+[b]The extended menu[/b] has submenus and as many entries as you like. You need 4 buttons: up, down, ok and back. The first press opens the menu, it then fills the whole LCD:
+[list]
+    [*]up / down: moves the cursor (">")
+    [*]ok on a submenu ("+"): opens it, the cursor goes to its first entry; ok on an open submenu ("-") closes it
+    [*]ok on a page or an action: the menu closes and the page appears (or the action is done)
+    [*]back: closes the open submenu; at the top it closes the menu
+[/list]
+When you open the menu again, it looks the way you left it.
+
+[b]The classic menu[/b] shows its 4 entries on the right side of the LCD, next to the 4 buttons, each button calls the entry next to it directly.
+
+[h3]Setting up the button panel[/h3]
+Set each button to "Programmable Block where SMS runs -> Run" with one of these arguments:
+[table]
+    [tr]
+        [th]Button[/th]
+        [th]extended menu[/th]
+        [th]classic menu[/th]
+    [/tr]
+    [tr]
+        [td]1[/td]
+        [td]A1:up[/td]
+        [td]A1:1[/td]
+    [/tr]
+    [tr]
+        [td]2[/td]
+        [td]A1:down[/td]
+        [td]A1:2[/td]
+    [/tr]
+    [tr]
+        [td]3[/td]
+        [td]A1:ok[/td]
+        [td]A1:3[/td]
+    [/tr]
+    [tr]
+        [td]4[/td]
+        [td]A1:back[/td]
+        [td]A1:4[/td]
+    [/tr]
+[/table]
+If several SMS run on the construct, you can use any of their PBs: a standby SMS passes the button on to the master.
+If a button does not fit the menu of the terminal (for example A1:1 for an extended menu), the title line of the terminal shows which buttons to use.
+
+[h3]Return to the main page[/h3]
+After a certain time without a button press (default 120 s), the terminal returns to its main page and closes the extended menu. You can change this time for all terminals in the CustomData of the PB:
+[code]
+  / s until terminals return to the main page (and close the extended menu), 0 = never
+KeepMenuToReturn=120
+[/code]
+or for a single terminal in its name:
+[code]... (sms,terminal:A1,keepmenu:60)[/code]
+A value of 0 means: never return.
+
+[h3]Title line and main page[/h3]
+The title line of the terminals (used by the default menus) is set in the CustomData of the PB:
+[code]
+TerminalHeadLine=@maingridname,,<,Welcome to SMS Terminal,>,,@time,/,@date
+[/code]
+It works like "writex" (see there), @maingridname, @time and @date are replaced by the name of the main grid, the time and the date.
+To change the main page or any other page of the menu, copy the default menu with "copydefaultextended" (or "copydefault") and change it in the CustomData of the terminal, see "Terminal menus".

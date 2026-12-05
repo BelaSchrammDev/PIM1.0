@@ -1,0 +1,29 @@
+Mit einem Filter zeigt ein Befehl nur bestimmte Blöcke oder Gegenstände. Der Filter steht in eckigen Klammern direkt nach dem Befehl.
+
+[code]batterys[/code]
+zeigt alle Batterien, genau wie
+[code][noparse]batterys[*][/noparse][/code]
+
+[h3]Die Regeln[/h3]
+[list]
+    [*]Ein Filter zeigt die Blöcke (oder Gegenstände), deren Name den Text enthält. Groß- und Kleinschreibung spielt keine Rolle.
+    [*]Mehrere Filter werden durch Kommas getrennt, ein Block wird angezeigt, wenn er zu einem davon passt.
+    [*]Ein Filter mit vorangestelltem "-" lässt die Blöcke weg, deren Name den Text enthält. Gibt es nur solche Filter, werden alle anderen Blöcke angezeigt.
+[/list]
+
+[h3]Beispiele[/h3]
+Alle Batterien außer "Battery 5a":
+[code]batterys[-5a][/code]
+Alle Basicrefinerys und die "Refinery 5":
+[code]refinerys[Basic,Refinery 5][/code]
+Alle Raffinerien mit "base" im Namen:
+[code]refinerys[base][/code]
+
+[h3]Grids und angedockte Schiffe[/h3]
+Mit "grid:" und einem Text zeigt ein Befehl nur die Blöcke oder Gegenstände auf den Grids, deren Name den Text enthält:
+[code]batterys[grid:Miner][/code]
+Mit "dock:" und dem Namen eines Docking-Ports zeigt ein Befehl die Blöcke oder Gegenstände des dort angedockten Schiffs (siehe "Informationen über angedockte Schiffe"):
+[code]batterys[dock:Alpha][/code]
+[code]inventory[dock:Alpha](all,block)[/code]
+Beides lässt sich mit den anderen Filtern kombinieren, dann werden nur die passenden Blöcke dieser Grids angezeigt:
+[code]batterys[dock:Alpha,Large][/code]

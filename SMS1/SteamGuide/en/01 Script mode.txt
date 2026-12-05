@@ -1,0 +1,53 @@
+After the script is loaded into the Programmable Block (PB), it runs on its own, no timer block is needed.
+The settings are in the CustomData of the PB. After a change, recompile the script (or restart it).
+
+[h3]Modes[/h3]
+The script can run in 3 modes:
+
+[table]
+    [tr]
+        [th]Mode[/th]
+        [th]What is displayed[/th]
+        [th]Recommended for[/th]
+    [/tr]
+    [tr]
+        [td]SHIP[/td]
+        [td]Only the ship itself (including subgrids on rotors and pistons)[/td]
+        [td]Ships[/td]
+    [/tr]
+    [tr]
+        [td]SHIP_PLUS[/td]
+        [td]The ship and the ships docked at its docking ports[/td]
+        [td]Ships with docking ports (carriers)[/td]
+    [/tr]
+    [tr]
+        [td]STATION[/td]
+        [td]All connected grids[/td]
+        [td]Stations[/td]
+    [/tr]
+[/table]
+
+By default the script chooses the mode itself (AUTO):
+[list]
+    [*]a static grid (station): STATION
+    [*]a ship with a docking port (a connector with ",DOCK:" in its name, see "information about docked ships"): SHIP_PLUS
+    [*]any other ship: SHIP
+[/list]
+You can also set the mode in the CustomData of the PB:
+[code]
+  / AUTO, SHIP, SHIP_PLUS, STATION
+ScriptMode=AUTO
+[/code]
+In SHIP mode, the script pauses while nobody is piloting the ship (the PB shows "Standby, no Pilot in Ship").
+
+[h3]Update time[/h3]
+The displays are updated every second on ships and every 3 seconds on stations. You can change this:
+[code]
+  / display update in s, 0 = auto (ship 1, station 3)
+TargetCycleTime=0
+[/code]
+This is a target, not a promise: the more blocks the base has and the more LCDs the script has to fill, the more work one update is. The script spreads this work over several runs and uses more instructions per run when it falls behind, but only up to a limit. On a large base an update can therefore take longer than the time set. The info of the PB shows the real time of an update.
+A shorter time also means more load on the game (more work per second), so only lower it if you need to.
+
+[h3]Several SMS on one construct[/h3]
+If several PBs run SMS on grids that are connected (for example a carrier and its docked ships), they find each other. One of them is the master and runs the displays, the others wait in standby (a PB on a large grid is preferred). If the master is undocked, a standby SMS takes over.

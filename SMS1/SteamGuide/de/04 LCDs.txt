@@ -1,0 +1,35 @@
+[previewimg=16254825;sizeFull,floatLeft;2018-10-23-22-06-03-390.jpg][/previewimg]
+Damit SMS Informationen auf einem LCD anzeigt, seinen Namen so ergänzen:
+[code]... (sms,infolcd)[/code]
+Was das LCD anzeigt (die Befehle), steht in seinen CustomData, siehe "Befehle". Solange die CustomData leer ist, zeigt das LCD einen kurzen Hilfetext.
+Schriftgröße, Rand und Inhaltstyp des LCDs stellt SMS selbst ein, sie müssen nicht geändert werden.
+Für die Bildschirme anderer Blöcke (Cockpits, Programmierbare Blöcke, ...) siehe "Displays".
+
+[h3]Anzahl der Zeilen[/h3]
+SMS passt die Anzahl der Zeilen (und damit die Schriftgröße) dem Inhalt an: je mehr anzuzeigen ist, desto kleiner die Schrift. Auf einem normalen LCD sind es höchstens 40 Zeilen, damit der Text lesbar bleibt. Das lässt sich im Namen ändern:
+[table]
+    [tr]
+        [th]Option[/th]
+        [th]Bedeutung[/th]
+    [/tr]
+    [tr]
+        [td]lines:15[/td]
+        [td]Immer 15 Zeilen (die Schriftgröße bleibt gleich)[/td]
+    [/tr]
+    [tr]
+        [td]maxlines:30[/td]
+        [td]Höchstens 30 Zeilen (größere Schrift, aber es passt weniger Inhalt)[/td]
+    [/tr]
+    [tr]
+        [td]minlines:10[/td]
+        [td]Mindestens 10 Zeilen (die Schrift wird nicht größer als dafür nötig)[/td]
+    [/tr]
+[/table]
+Beispiel:
+[code]... (sms,infolcd,lines:15)[/code]
+
+[h3]Verknüpfte LCDs[/h3]
+Passt der Inhalt nicht auf ein LCD, kann er auf weiteren LCDs darunter fortgesetzt werden. Dazu ihre Namen so ergänzen:
+[code]... (sms,linklcd)[/code]
+Die verknüpften LCDs müssen vom gleichen Typ sein wie das Info-LCD, in dieselbe Richtung zeigen und direkt darunter angebracht sein, eines unter dem anderen (beliebig viele). LCDs lassen sich nur senkrecht verknüpfen, nicht nebeneinander.
+Zeigt ein verknüpftes LCD "No InfoLCD to link....", sitzt es nicht direkt unter einem Info-LCD oder dessen letztem verknüpften LCD.

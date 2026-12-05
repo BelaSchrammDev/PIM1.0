@@ -1,0 +1,35 @@
+[previewimg=16809658;sizeFull,floatLeft;2018-10-23-22-06-03-390.jpg][/previewimg]
+To let SMS show information on an LCD panel, add this to its name:
+[code]... (sms,infolcd)[/code]
+What the LCD shows (the commands) goes into its CustomData, see "commands". As long as the CustomData is empty, the LCD shows a short help text.
+SMS sets the font size, the padding and the content type of the LCD itself, you do not have to change them.
+For the screens of other blocks (cockpits, programmable blocks, ...) see "Displays".
+
+[h3]Number of lines[/h3]
+SMS adapts the number of lines (and with it the font size) to the content: the more there is to show, the smaller the font. On a normal LCD it uses up to 40 lines, so the text stays readable. You can change this in the name:
+[table]
+    [tr]
+        [th]Option[/th]
+        [th]Meaning[/th]
+    [/tr]
+    [tr]
+        [td]lines:15[/td]
+        [td]Always 15 lines (the font size stays the same)[/td]
+    [/tr]
+    [tr]
+        [td]maxlines:30[/td]
+        [td]At most 30 lines (larger font, but less content fits)[/td]
+    [/tr]
+    [tr]
+        [td]minlines:10[/td]
+        [td]At least 10 lines (the font does not get larger than that)[/td]
+    [/tr]
+[/table]
+Example:
+[code]... (sms,infolcd,lines:15)[/code]
+
+[h3]Linked LCDs[/h3]
+If the content does not fit on one LCD, you can continue it on more LCDs below it. Add this to their names:
+[code]... (sms,linklcd)[/code]
+The linked LCDs must be of the same type as the info LCD, face the same direction and be placed directly below it, one below the other (as many as you like). LCDs can only be linked vertically, not side by side.
+If a linked LCD shows "No InfoLCD to link....", it is not directly below an info LCD or its last linked LCD.

@@ -1,0 +1,36 @@
+SMS kann die Bildschirme aller Vanilla-Blöcke nutzen, die einen haben: Cockpits, Sitze, Button-Panels, Programmierbare Blöcke und so weiter.
+
+[h3]Blöcke mit einem Bildschirm[/h3]
+Die Einrichtung ist dieselbe wie bei einem LCD: den Namen des Blocks um "(sms,infolcd)" ergänzen und die Befehle in seine CustomData schreiben. Die Optionen lines, maxlines und minlines funktionieren hier ebenfalls.
+
+[previewimg=17396974;sizeFull,floatLeft;2019-11-20-20-38-55-397.jpg][/previewimg]
+
+[h3]Blöcke mit mehreren Bildschirmen[/h3]
+Hier geschieht die Einrichtung komplett in der CustomData des Blocks, der Name bleibt unverändert. Jeder Bildschirm bekommt einen eigenen Teil, er beginnt mit
+[code]
+@display (sms,infolcd:x)
+[/code]
+und endet mit
+[code]
+@enddisplay
+[/code]
+Die Zeilen dazwischen sind die Befehle für diesen Bildschirm.
+"x" ist die Nummer des Bildschirms. Die Bildschirme sind so nummeriert wie in der Liste des Blocks im Terminal (Menü "K"), aber beginnend mit 0. Die Optionen lines, maxlines und minlines können in derselben Zeile stehen, zum Beispiel "@display (sms,infolcd:1,lines:10)".
+Zeilen außerhalb von @display ... @enddisplay werden ignoriert, dort kann man also Notizen schreiben.
+
+Beispiel: der Befehl "thrust" auf dem zweiten Bildschirm eines Cockpits:
+[code]
+@display (sms,infolcd:1)
+thrust(style 1)
+@enddisplay
+[/code]
+Hinweis: Der Programmierbare Block, auf dem SMS läuft, zeigt auf seinem Bildschirm 0 den Status des Scripts. Soll dieser Bildschirm etwas anderes zeigen, in den CustomData des PBs "ShowInfoOnPBLcd=False" setzen.
+
+[h3]Übersicht aller Displays[/h3]
+Der Befehl
+[code]
+displays
+[/code]
+listet alle LCDs und Bildschirme auf, die SMS füllt, mit ihrer Zeilenzahl und den Instruktionen, die SMS beim letzten Mal zum Erstellen gebraucht hat (der Balken zeigt diese Last). Das hilft, ein Display zu finden, das viel kostet.
+
+[previewimg=22640149;sizeFull,floatLeft;displays.jpg][/previewimg]

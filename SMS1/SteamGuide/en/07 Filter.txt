@@ -1,0 +1,29 @@
+With a filter a command shows only certain blocks or items. The filter is written in square brackets directly after the command.
+
+[code]batterys[/code]
+shows all batteries, the same as
+[code][noparse]batterys[*][/noparse][/code]
+
+[h3]The rules[/h3]
+[list]
+    [*]A filter shows the blocks (or items) whose name contains the text. Upper and lower case do not matter.
+    [*]Several filters are separated by commas, a block is shown if it matches one of them.
+    [*]A filter with a leading "-" leaves out the blocks whose name contains the text. If there are only such filters, all other blocks are shown.
+[/list]
+
+[h3]Examples[/h3]
+All batteries except "Battery 5a":
+[code]batterys[-5a][/code]
+All arc furnaces and the "Refinery 5":
+[code]refinerys[Arc,Refinery 5][/code]
+All refineries with "base" in their name:
+[code]refinerys[base][/code]
+
+[h3]Grids and docked ships[/h3]
+With "grid:" and a text, a command shows only the blocks or items on the grids whose name contains the text:
+[code]batterys[grid:Miner][/code]
+With "dock:" and the name of a docking port, a command shows the blocks or items of the ship docked there (see "information about docked ships"):
+[code]batterys[dock:Alpha][/code]
+[code]inventory[dock:Alpha](all,block)[/code]
+Both can be combined with the other filters, then only the matching blocks of these grids are shown:
+[code]batterys[dock:Alpha,Large][/code]

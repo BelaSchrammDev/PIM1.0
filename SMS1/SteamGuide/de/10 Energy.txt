@@ -1,0 +1,91 @@
+"energy" zeigt die Energie aller Blöcke, "energy_p" nur die der Energieerzeuger.
+[code]energy
+energy_p[/code]
+
+[h3]Die 4 Arten von Werten[/h3]
+[table]
+    [tr]
+        [th]Option[/th]
+        [th]Zeigt[/th]
+    [/tr]
+    [tr]
+        [td]stored[/td]
+        [td]Die gespeicherte Energie (Batterien, ...)[/td]
+    [/tr]
+    [tr]
+        [td]available[/td]
+        [td]Die Leistung, die die Erzeuger im Moment liefern könnten[/td]
+    [/tr]
+    [tr]
+        [td]output[/td]
+        [td]Die Leistung, die die Erzeuger tatsächlich liefern[/td]
+    [/tr]
+    [tr]
+        [td]consumption[/td]
+        [td]Die Leistung, die die Verbraucher nutzen[/td]
+    [/tr]
+[/table]
+
+[b]Der Unterschied zwischen "available" und "output":[/b]
+Eine Windturbine kann bis zu 400 kW liefern. Je nachdem, wo sie steht (Höhe und freier Raum um sie herum), kann sie im Moment vielleicht nur 330 kW liefern: das ist "available" (82,5 %). "output" ist das, was sie tatsächlich ins Netz einspeist, zum Beispiel 33 kW der 330 kW (10 %).
+Ein anderes Beispiel: 10 große Batterien können bis zu 120 MW liefern. Sind 2 davon ausgeschaltet, ist "available" nur 96 MW (80 %). Was sie tatsächlich liefern ("output"), hängt von den Verbrauchern ab.
+Ausgeschaltete Reaktoren haben deshalb immer 0 kW (0 %) "available".
+
+[h3]energy[/h3]
+Ohne Optionen werden alle 4 Arten angezeigt:
+[code]
+line(*)
+energy(sort)[/code]
+[previewimg=16883415;sizeFull,floatLeft;2019-10-10-19-19-33-192.png][/previewimg]
+
+Nur die Verbraucher:
+[code]energy(sort,consumption)[/code]
+[previewimg=16883426;sizeFull,floatLeft;2019-10-10-19-29-32-072.png][/previewimg]
+
+Abgabe und gespeicherte Energie, in dieser Reihenfolge (die Arten erscheinen in der Reihenfolge der Optionen):
+[code]energy(sort,output,stored)[/code]
+[previewimg=16883446;sizeFull,floatLeft;2019-10-10-19-33-02-928.png][/previewimg]
+
+Mit "table" werden die Werte als Tabelle angezeigt:
+[code]energy(style 4,sort,output,stored,table)[/code]
+[previewimg=16883455;sizeFull,floatLeft;2019-10-10-19-34-59-230.png][/previewimg]
+
+"gridname" funktioniert hier ebenfalls:
+[code]energy(style 3,sort,table,stored,available,output,gridname)[/code]
+[previewimg=16883602;sizeFull,floatLeft;2019-10-10-18-58-26-882.png][/previewimg]
+
+[h3]energy_p[/h3]
+"energy_p" zeigt nur die Energieerzeuger, immer in derselben Reihenfolge (Solarpanele, Windturbinen, Wasserstoffmotoren, Reaktoren, Batterien) und mit einer Summe am Ende. Die Idee stammt vom Befehl "power" aus MMasters Automatic LCDs, vielleicht gefällt jemandem diese Übersicht besser.
+[code]energy_p(style 4)[/code]
+[previewimg=16883471;sizeFull,floatLeft;2019-10-10-19-42-41-634.png][/previewimg]
+
+Als Tabelle:
+[code]energy_p(table)[/code]
+[previewimg=16883509;sizeFull,floatLeft;2019-10-10-19-45-36-447.png][/previewimg]
+
+[b]Tipp:[/b] "style 3" und "style 4" mit allen 4 Arten passen nur auf breite LCDs, sonst wird die Tabelle nicht richtig angezeigt.
+
+[h3]energy_r[/h3]
+"energy_r" zeigt in einer Zeile, wie lange die gespeicherte Energie beim aktuellen Verbrauch reicht, ähnlich dem Befehl "powertime" aus MMasters Automatic LCDs. Er hat keine Optionen.
+[code]energy_r[/code]
+
+[h3]Energie einzelner Blöcke[/h3]
+Bei den Blocklisten ist "energy" eine Option: sie zeigt alle Energiewerte jedes Blocks.
+[code]jumpdrives(energy)[/code]
+[previewimg=17397484;sizeFull,floatLeft;2019-12-16-22-54-30-335.jpg][/previewimg]
+
+[code]batterys(energy)[/code]
+[previewimg=17397446;sizeFull,floatLeft;2019-12-16-22-53-01-516.jpg][/previewimg]
+
+Die 4 Arten von oben wählen, welche Werte angezeigt werden:
+[code]batterys(energy,consumption)[/code]
+[previewimg=17397455;sizeFull,floatLeft;2019-12-16-22-54-03-488.jpg][/previewimg]
+
+"onoff" zeigt zusätzlich (oder allein), ob ein Block ein- oder ausgeschaltet ist.
+Mit "energy":
+[code]jumpdrives(energy,onoff)[/code]
+[previewimg=17397441;sizeFull,floatLeft;2019-12-16-22-54-46-749.jpg][/previewimg]
+
+"onoff" allein:
+[code]refinerys(onoff)[/code]
+[previewimg=17397494;sizeFull,floatLeft;2019-12-16-22-55-23-290.jpg][/previewimg]

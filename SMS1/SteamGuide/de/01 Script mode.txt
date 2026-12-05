@@ -1,0 +1,53 @@
+Sobald das Script in den Programmierbaren Block (PB) geladen ist, läuft es von selbst, ein Timer-Block wird nicht benötigt.
+Die Einstellungen stehen in den CustomData des PBs. Nach einer Änderung das Script neu kompilieren (oder neu starten).
+
+[h3]Modi[/h3]
+Das Script kann in 3 Modi laufen:
+
+[table]
+    [tr]
+        [th]Modus[/th]
+        [th]Was angezeigt wird[/th]
+        [th]Empfohlen für[/th]
+    [/tr]
+    [tr]
+        [td]SHIP[/td]
+        [td]Nur das Schiff selbst (einschließlich Subgrids an Rotoren und Kolben)[/td]
+        [td]Schiffe[/td]
+    [/tr]
+    [tr]
+        [td]SHIP_PLUS[/td]
+        [td]Das Schiff und die Schiffe, die an seinen Docking-Ports angedockt sind[/td]
+        [td]Schiffe mit Docking-Ports (Träger)[/td]
+    [/tr]
+    [tr]
+        [td]STATION[/td]
+        [td]Alle verbundenen Grids[/td]
+        [td]Stationen[/td]
+    [/tr]
+[/table]
+
+Standardmäßig wählt das Script den Modus selbst (AUTO):
+[list]
+    [*]ein statisches Grid (Station): STATION
+    [*]ein Schiff mit Docking-Port (ein Connector mit ",DOCK:" im Namen, siehe "Informationen über angedockte Schiffe"): SHIP_PLUS
+    [*]jedes andere Schiff: SHIP
+[/list]
+Der Modus lässt sich auch in den CustomData des PBs festlegen:
+[code]
+  / AUTO, SHIP, SHIP_PLUS, STATION
+ScriptMode=AUTO
+[/code]
+Im Modus SHIP pausiert das Script, solange niemand das Schiff steuert (der PB zeigt "Standby, no Pilot in Ship").
+
+[h3]Aktualisierungszeit[/h3]
+Die Anzeigen werden auf Schiffen jede Sekunde und auf Stationen alle 3 Sekunden aktualisiert. Das lässt sich ändern:
+[code]
+  / display update in s, 0 = auto (ship 1, station 3)
+TargetCycleTime=0
+[/code]
+Das ist ein Zielwert, keine Zusage: Je mehr Blöcke die Basis hat und je mehr LCDs das Script füllen muss, desto mehr Arbeit ist eine Aktualisierung. Das Script verteilt diese Arbeit auf mehrere Durchläufe und nutzt mehr Instruktionen pro Durchlauf, wenn es zurückfällt, aber nur bis zu einer Grenze. Auf einer großen Basis kann eine Aktualisierung daher länger dauern als eingestellt. Die Info des PBs zeigt die tatsächliche Zeit einer Aktualisierung.
+Eine kürzere Zeit bedeutet auch mehr Last für das Spiel (mehr Arbeit pro Sekunde), deshalb nur verkürzen, wenn es nötig ist.
+
+[h3]Mehrere SMS auf einem Konstrukt[/h3]
+Laufen auf verbundenen Grids mehrere PBs mit SMS (zum Beispiel ein Träger und seine angedockten Schiffe), finden sie sich gegenseitig. Einer davon ist der Master und steuert die Anzeigen, die anderen warten im Standby (ein PB auf einem großen Grid wird bevorzugt). Wird der Master abgedockt, übernimmt eine Standby-SMS.

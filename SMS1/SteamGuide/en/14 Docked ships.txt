@@ -1,0 +1,18 @@
+SMS can show which ships are docked at your docking ports, and the batteries, cargo and inventory of these ships.
+
+[h3]Setting up a docking port[/h3]
+A docking port is a connector with a name for the dock. Add this to the name of the connector:
+[code]... (sms,dock:Alpha)[/code]
+"Alpha" is a short name of your choice, it may also contain spaces ("Pad Alpha"). The connector must be on the same construct as the programmable block that runs SMS.
+On a ship, a docking port also switches the AUTO mode to SHIP_PLUS, so the docked ships are shown too (see "Script mode").
+
+[h3]dockings[/h3]
+[code]dockings[/code]
+shows all docking ports: their state (docked, ready to connect or clear), the name of the docked ship and, if a ship is docked, its damage, batteries and cargo.
+The filter works with the names of the docks, for example only the docks with "Pad" in their name:
+[code]dockings[Pad][/code]
+
+[h3]Blocks of a docked ship[/h3]
+With the filter "dock:" and the full name of the dock (upper and lower case do not matter), the other commands show the blocks or items of the ship docked there, see "filter []":
+[code]batterys[dock:Alpha]
+inventory[dock:Alpha](all,block)[/code]

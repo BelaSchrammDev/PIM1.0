@@ -1,0 +1,14 @@
+"speed" zeigt die Geschwindigkeit des Schiffs.
+[code]speed[/code]
+Die Art der Anzeige wird mit "style" gewählt (1 bis 4). Statt in m/s kann die Geschwindigkeit auch in km/h oder in Meilen pro Stunde angezeigt werden:
+[code]speed(style 3,kmh)[/code]
+[code]speed(style 3,mph)[/code]
+Mit "maxspeed x" wird die Geschwindigkeit festgelegt, bei der der Balken voll ist, in der gewählten Einheit (Standard 100):
+[code]speed(style 3,kmh,maxspeed 360)[/code]
+Um alle drei Einheiten gleichzeitig zu sehen, den Befehl dreimal verwenden:
+[code]
+speed(style 1,noline)
+speed(style 1,noline,kmh)
+speed(style 3,noline,mph)
+[/code]
+[previewimg=17397333;sizeFull,floatLeft;2019-12-16-22-34-47-608.jpg][/previewimg]

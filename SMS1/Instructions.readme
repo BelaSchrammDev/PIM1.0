@@ -17,6 +17,7 @@ new in update 1.5a:
  - extended menu syntax: @site/@link/@submenu/@action/@body/@end (classic: @newsite/@menu/...),
    errors are shown in the title line and listed in the CustomData
  - menu=<ID of another terminal> works in any block order and after a restart, an unknown ID is shown
+ - filter [...]: upper/lower case does not matter, new grid:Name, only "-..." filters show all others
  - terminals react at once to a click (after the block scan, if it is running)
  - menu action "PIM:ctrl_ref" goes to PIM; "Control Refinerys/Assemblers" is done by PIM now
 

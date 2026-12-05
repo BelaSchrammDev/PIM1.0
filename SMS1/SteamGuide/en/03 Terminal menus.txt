@@ -1,0 +1,169 @@
+You can give a terminal your own menu: set "menu=customextended" (or "menu=custom" for a classic menu) in the CustomData of the terminal LCD and write the menu below the line "Menudefinition for custommenus". The easiest start is "menu=copydefaultextended" (or "copydefault"): it copies the default menu there, and you change it.
+The menu is read again whenever you change the CustomData, the script does not need to be restarted.
+
+[h3]The rules[/h3]
+[list]
+    [*]A menu consists of pages (sites). Every page has an ID, a title, menu entries and a body: the content shown on the LCD.
+    [*]The first page is the main page.
+    [*]Every instruction starts with "@" and stands on its own line. Its parameters are in brackets, separated by commas. The last parameter gets the rest of the line, so a text may contain commas.
+    [*]IDs can be written in upper or lower case.
+    [*]Lines starting with "/" are comments.
+[/list]
+
+[h3]Extended menu (menu=customextended)[/h3]
+[table]
+    [tr]
+        [th]Instruction[/th]
+        [th]Meaning[/th]
+    [/tr]
+    [tr]
+        [td]@site(ID, Title)[/td]
+        [td]Starts a page[/td]
+    [/tr]
+    [tr]
+        [td]@link(ID, Text)[/td]
+        [td]Menu entry: shows the page ID; without a text, the title of the page is used[/td]
+    [/tr]
+    [tr]
+        [td]@submenu(ID, Text)[/td]
+        [td]Menu entry: opens the entries of the page ID as a submenu (the page itself is not shown)[/td]
+    [/tr]
+    [tr]
+        [td]@action(ID, Text, Action, Blocks)[/td]
+        [td]Menu entry: does an action (see below)[/td]
+    [/tr]
+    [tr]
+        [td]@title(Title line)[/td]
+        [td]Inside a page: the title line of this page; outside: for the pages that follow (as TerminalHeadLine, see "Terminals")[/td]
+    [/tr]
+    [tr]
+        [td]@body[/td]
+        [td]The following lines are the content of the page: the same commands as for an LCD (see "commands")[/td]
+    [/tr]
+    [tr]
+        [td]@end[/td]
+        [td]Ends the page[/td]
+    [/tr]
+[/table]
+A page can be both: a submenu and a page with content. In that case give the submenu a link to its own page as the first entry, so the page can be shown too.
+Example:
+[code]
+@site(main, Main page)
+  @link(main, Main page)
+  @submenu(energy, Energy)
+  @action(lights, Hangar lights on/off, #blocks_on_off#, Hangar Lights)
+@body
+inventory(sort,Ore,Ingot)
+@end
+
+@site(energy, Energy)
+  @link(energy, Overview)
+  @link(batteries)
+  @action(ctrl_ref, Control all refineries)
+@body
+energy(consumption)
+@end
+
+@site(batteries, Batteries)
+@body
+batterys(sort)
+@end
+[/code]
+
+[h3]Classic menu (menu=custom)[/h3]
+[table]
+    [tr]
+        [th]Instruction[/th]
+        [th]Meaning[/th]
+    [/tr]
+    [tr]
+        [td]@newsite(ID, Title)[/td]
+        [td]Starts a page[/td]
+    [/tr]
+    [tr]
+        [td]@menu(ID1, ID2, ID3, ID4)[/td]
+        [td]The 4 entries on the buttons 1 to 4: the ID of a page or of a @command; an empty place leaves the button free[/td]
+    [/tr]
+    [tr]
+        [td]@command(ID, Text, Action, Blocks)[/td]
+        [td]Defines an action, usually at the top of the menu (see below)[/td]
+    [/tr]
+    [tr]
+        [td]@alternative(ID, Text)[/td]
+        [td]Inside a page: another ID for this page with its own text (for a @menu entry with a different text)[/td]
+    [/tr]
+    [tr]
+        [td]@titleline(Title line)[/td]
+        [td]As @title[/td]
+    [/tr]
+    [tr]
+        [td]@body[/td]
+        [td]The content of the page, as above[/td]
+    [/tr]
+    [tr]
+        [td]@endsite[/td]
+        [td]Ends the page[/td]
+    [/tr]
+[/table]
+The texts of the classic menu are shown next to the buttons, one word per line.
+Example:
+[code]
+@command(lights, Hangar lights, #blocks_on_off#, Hangar Lights)
+
+@newsite(main, Main page)
+  @menu(energy, , lights, )
+@body
+inventory(sort,Ore,Ingot)
+@endsite
+
+@newsite(energy, Energy)
+  @menu(main, , , )
+@body
+energy(consumption)
+@endsite
+[/code]
+Do not mix the two kinds: @menu in an extended menu and @link, @submenu or @action in a classic menu are errors.
+
+[h3]Actions[/h3]
+An action has an ID, a text, the action and, for the block actions, the name of a block or a group:
+[table]
+    [tr]
+        [th]Action[/th]
+        [th]What it does[/th]
+    [/tr]
+    [tr]
+        [td]#blocks_on#[/td]
+        [td]Switches the blocks on[/td]
+    [/tr]
+    [tr]
+        [td]#blocks_off#[/td]
+        [td]Switches the blocks off[/td]
+    [/tr]
+    [tr]
+        [td]#blocks_on_off#[/td]
+        [td]Switches the blocks on or off (toggle)[/td]
+    [/tr]
+    [tr]
+        [td]#timer_start#[/td]
+        [td]Starts the timer blocks[/td]
+    [/tr]
+    [tr]
+        [td]ctrl_ref, ctrl_ass, ctrl_all[/td]
+        [td]PIM controls the refineries, the assemblers or both (needs PIM v1.2)[/td]
+    [/tr]
+    [tr]
+        [td]noctrl_ref, noctrl_ass, noctrl_all[/td]
+        [td]PIM stops controlling them[/td]
+    [/tr]
+[/table]
+For the PIM actions the ID is the action, the third parameter can be left out: [code]@action(ctrl_ref, Control all refineries)[/code]
+An action that was already defined with @command (as in the default menu) can be used with its ID only: [code]@action(ctrl_ref)[/code]
+
+[h3]Errors[/h3]
+If the menu has errors, the title line of the terminal shows "!! Menu error - see CustomData !!", and the errors are listed in the CustomData above the menu definition:
+[list]
+    [*]unknown ID in PAGE: an entry points to a page or action that does not exist (the entry is left out)
+    [*]double site: ID: a second page with the same ID (it is ignored)
+    [*]no @end: ID: a page is not closed
+    [*]@menu in extended menu / @link/@submenu/@action in classic menu: the instructions do not fit the kind of menu
+[/list]

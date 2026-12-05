@@ -74,22 +74,27 @@ namespace IngameScript
                 }
                 if (c == -1) { if (cm == "Inventory" && !is_Fillbar && !is_Table) c = 2; else c = 1; }
                 fls = new List<string>(filter.Split(','));
+                // the names are compared in upper case (any case in the filter); dock: and grid: select the grids
                 foreach (var s in fls)
                 {
                     args = s.Trim();
-                    if (args.Length > 0 && args[0] == '-') fbl.Add(args.Substring(1));
-                    else if (args.Length > 5 && args.ToUpper().StartsWith("DOCK:")) { dock = args.Substring(5); if (fls.Count == 1) fwl.Add("*"); }
-                    else if (args.Length > 5 && args.ToUpper().StartsWith("GRID:")) fgrid = args.Substring(5);
-                    else fwl.Add(args);
+                    var upper = args.ToUpper();
+                    if (args.Length > 0 && args[0] == '-') fbl.Add(upper.Substring(1));
+                    else if (args.Length > 5 && upper.StartsWith("DOCK:")) dock = args.Substring(5);
+                    else if (args.Length > 5 && upper.StartsWith("GRID:")) fgrid = upper.Substring(5);
+                    else fwl.Add(upper);
                 }
+                // only exclusions, dock: or grid: (no name to show): all other names
+                if (fwl.Count == 0) fwl.Add("*");
                 if (dock != "" || fgrid != "" || grid != null) options.Add("GRID");
                 with = iw / c;
             }
-            public void sF(string nf) { filter = nf; fwl.Clear(); fwl.Add(nf); }
+            public void sF(string nf) { filter = nf; fwl.Clear(); fwl.Add(nf.ToUpper()); }
             public bool ifFilter() { return filter != "" && filter != "*"; }
             public bool ifGridOption() { if (ifOption("GRID") || ifOption(OptGridName)) return true; else return false; }
             public bool ifFilter(string s1)
             {
+                s1 = s1.ToUpper();
                 foreach (var s in fbl) if (s1.Contains(s)) return false;
                 foreach (var s in fwl) if (s == "*" || s1.Contains(s)) return true;
                 return false;
@@ -97,6 +102,8 @@ namespace IngameScript
             public bool ifDisplayGrid(IMyCubeGrid ig)
             {
                 if (grid == ig || (grid == null && dock == "" && fgrid == "")) return true;
+                // grid: the grids whose name contains the text
+                if (fgrid != "" && ig != null && ig.CustomName.ToUpper().Contains(fgrid)) return true;
                 if (dock != "")
                 {
                     var d = getDock(dock);

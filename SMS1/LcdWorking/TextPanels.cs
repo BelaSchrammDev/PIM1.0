@@ -125,6 +125,8 @@ namespace IngameScript
                         var su = s.Trim().ToUpper();
                         if (su.Contains("@DISPLAY"))
                         {
+                            // lines before @display (notes, an earlier block without @enddisplay) are no commands
+                            ds = "";
                             if (pm.ParseArgs(s)) sfn = pm.IsParameter("Infolcd") ? getIntegerWithBounds(pm.GetParameter("Infolcd"), 0, 0, p.SurfaceCount - 1) : -1;
                         }
                         else if (su.Contains("@ENDDISPLAY"))

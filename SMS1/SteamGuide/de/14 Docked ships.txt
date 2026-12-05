@@ -1,0 +1,18 @@
+SMS kann anzeigen, welche Schiffe an den Docking-Ports angedockt sind, und die Batterien, die Fracht und das Inventar dieser Schiffe.
+
+[h3]Einen Docking-Port einrichten[/h3]
+Ein Docking-Port ist ein Connector mit einem Namen für das Dock. Dazu den Namen des Connectors so ergänzen:
+[code]... (sms,dock:Alpha)[/code]
+"Alpha" ist ein frei wählbarer kurzer Name, er darf auch Leerzeichen enthalten ("Pad Alpha"). Der Connector muss auf demselben Konstrukt sitzen wie der Programmierbare Block, auf dem SMS läuft.
+Auf einem Schiff schaltet ein Docking-Port außerdem den Modus AUTO auf SHIP_PLUS, damit auch die angedockten Schiffe angezeigt werden (siehe "Script-Modus").
+
+[h3]dockings[/h3]
+[code]dockings[/code]
+zeigt alle Docking-Ports: ihren Zustand (angedockt, bereit zum Andocken oder frei), den Namen des angedockten Schiffs und, wenn ein Schiff angedockt ist, seinen Schaden, seine Batterien und seine Fracht.
+Der Filter wirkt auf die Namen der Docks, zum Beispiel nur die Docks mit "Pad" im Namen:
+[code]dockings[Pad][/code]
+
+[h3]Blöcke eines angedockten Schiffs[/h3]
+Mit dem Filter "dock:" und dem vollständigen Namen des Docks (Groß- und Kleinschreibung spielt keine Rolle) zeigen die anderen Befehle die Blöcke oder Gegenstände des dort angedockten Schiffs, siehe "Filter []":
+[code]batterys[dock:Alpha]
+inventory[dock:Alpha](all,block)[/code]

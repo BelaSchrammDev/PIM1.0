@@ -1,0 +1,36 @@
+SMS can use the screens of all vanilla blocks that have one: cockpits, seats, button panels, programmable blocks and so on.
+
+[h3]Blocks with one screen[/h3]
+The setup is the same as for an LCD: add "(sms,infolcd)" to the name of the block and write the commands into its CustomData. The options lines, maxlines and minlines work here too.
+
+[previewimg=17444795;sizeFull,floatLeft;2019-11-20-20-38-55-397.jpg][/previewimg]
+
+[h3]Blocks with several screens[/h3]
+Here the setup is done completely in the CustomData of the block, the name stays as it is. Every screen gets its own part, it starts with
+[code]
+@display (sms,infolcd:x)
+[/code]
+and ends with
+[code]
+@enddisplay
+[/code]
+The lines in between are the commands for this screen.
+"x" is the number of the screen. The screens are numbered as in the list of the block in the terminal ("K" menu), but starting with 0. The options lines, maxlines and minlines can be added in the same line, for example "@display (sms,infolcd:1,lines:10)".
+Lines outside of @display ... @enddisplay are ignored, so you can write notes there.
+
+Example: the command "thrust" on the second screen of a cockpit:
+[code]
+@display (sms,infolcd:1)
+thrust(style 1)
+@enddisplay
+[/code]
+Note: the programmable block that runs SMS shows the status of the script on its screen 0. To use that screen for something else, set "ShowInfoOnPBLcd=False" in the CustomData of the PB.
+
+[h3]Overview of all displays[/h3]
+The command
+[code]
+displays
+[/code]
+lists all LCDs and screens that SMS fills, with their number of lines and the instructions SMS needed to render them the last time (the bar shows this load). That helps to find a display that costs a lot.
+
+[previewimg=22640229;sizeOriginal,floatLeft;displays.jpg][/previewimg]
