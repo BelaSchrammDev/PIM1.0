@@ -1,0 +1,171 @@
+
+  / =================================
+@command(ctrl_ref,Control_all Refinerys,#ctrl_ref#)
+@command(ctrl_ass,Control_all Assemblers,#ctrl_ass#)
+@command(ctrl_all,Control_all Production,#ctrl_all#)
+@command(noctrl_ref,Control_no Refinerys,#noctrl_ref#)
+@command(noctrl_ass,Control_no Assemblers,#noctrl_ass#)
+
+  / =================================
+@titleline(@maingridname,,<,Welcome to SMS Terminal,>,,@time,/,@date)
+
+  / =================================
+@newsite(main,MainMenu)
+  @titleline(@maingridname,,< Terminal Mainpage >,,@time,@date)
+  @menu(inv_dock,production,energy,hoxy)
+  @body
+
+invman(sort,style 3,nomessage)
+  @endsite
+
+  / =================================
+@newsite(inv_comp,Components)
+  @menu(inv_ore_ingot,inv_tool,docking,main)
+  @alternative(inv_dock,Inventory Dockings)
+  @body
+
+    inventory(component,sort,zero,fillbar,noline,style 2)
+  @endsite
+
+  / =================================
+@newsite(damage,Damage)
+  @menu(,prod_ref,prod_ass,main)
+  @body
+    damage_b(style 3)
+  @endsite
+
+  / =================================
+@newsite(production,Production Damage)
+  @menu(damage,prod_ref,prod_ass,main)
+  @body
+
+    refinerys
+
+    assemblers
+  @endsite
+
+  / =================================
+@newsite(prod_ref,Refinerys)
+  @menu(ctrl_ref,noctrl_ref,resprio,production)
+  @body
+
+    refinerys
+
+    oreprio(sort amount,col 3)
+  @endsite
+
+  / =================================
+@newsite(prod_ass,Assemblers)
+  @menu(ctrl_ass,noctrl_ass,,production)
+  @body
+
+    assemblers
+  @endsite
+
+  / =================================
+@newsite(resprio,Resources Oreprio)
+  @menu(prod_ref,,production,main)
+  @body
+    resources(style 3)
+
+    oreprio(sort amount,col 3)
+  @endsite
+
+  / =================================
+@newsite(inv_ore_ingot,Ores Ingots)
+  @menu(inv_comp,inv_tool,docking,main)
+  @body
+
+    inventory(sort,Ore,Ingot)
+  @endsite
+
+  / =================================
+@newsite(inv_tool,Tools Utils)
+  @menu(inv_comp,inv_ore_ingot,docking,main)
+  @body
+
+    inventory(sort,cash,utils,ammo)
+  @endsite
+
+  / =================================
+@newsite(docking,Dockings)
+  @menu(inv_comp,inv_ore_ingot,inv_tool,main)
+  @body
+
+    dockings(sort)
+  @endsite
+
+  / =================================
+@newsite(energy,Energy)
+  @menu(batterys,reactors,solarwind,main)
+  @body
+    energy_p
+    energy(consumption)
+  @endsite
+
+  / =================================
+@newsite(batterys,Batterys)
+  @menu(energy,reactors,solarwind,main)
+  @body
+    batterys(sort)
+  @endsite
+
+  / =================================
+@newsite(reactors,Reactors H.Engines)
+  @menu(energy,batterys,solarwind,main)
+  @body
+
+    reactors(sort,style 3)
+
+    hydroengines(style 3)
+  @endsite
+
+  / =================================
+@newsite(solarwind,Solar Wind)
+  @menu(energy,batterys,reactors,main)
+  @body
+    solar(gridname,style 4)
+    wind(gridname,style 4)
+  @endsite
+
+  / =================================
+@newsite(luefter,Airvents)
+  @menu(h_tanks,o_tanks,gasgen,main)
+  @alternative(hoxy,Hydrogen Oxygen)
+  @body
+    airvents(sort)
+  @endsite
+
+  / =================================
+@newsite(h_tanks,Hydrogen Tanks)
+  @menu(luefter,o_tanks,gasgen,main)
+  @body
+
+    hydrogen
+
+    tanks(sort,hydrogen)
+  @endsite
+
+  / =================================
+@newsite(o_tanks,Oxygen Tanks)
+  @menu(luefter,h_tanks,gasgen,main)
+  @body
+
+    oxygen
+
+    tanks(sort,oxygen)
+  @endsite
+
+  / =================================
+@newsite(gasgen,H2/O2 Generators)
+  @menu(luefter,h_tanks,o_tanks,main)
+  @body
+
+    hydrogen(noline)
+    oxygen
+
+    writex(Oxygengenerators:,,Ice:(17 left),Full(18%),(13))
+    line
+    gasgenerators(notitle,sort){@fN,,@fE,@fIa,@fF0_B(18%),@fF0_R}
+  @endsite
+

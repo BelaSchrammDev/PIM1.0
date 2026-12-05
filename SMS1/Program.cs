@@ -18,7 +18,8 @@ namespace IngameScript
         enum MenuMode { Default, Custom, MenuClone, }
         #endregion
         bool ShowInfoPBLcd = true;
-        static TerminalMenu defaultMenu = null;
+        // the default menus: [0] classic, [1] extended
+        static TerminalMenu[] defaultMenus = new TerminalMenu[2];
         static bool ShowDamageBlockOnHUD;
         static int KEEPMENU = 120;
         static string tHeadLine = "@maingridname,,<,Welcome to SMS Terminal,>,,@time,/,@date";
@@ -50,8 +51,7 @@ namespace IngameScript
             if (writeNewItemDefs) writeconfig();
             Mgrid = Me.CubeGrid;
             IsStandby();
-            defaultMenu = new TerminalMenu();
-            defaultMenu.parseMenuDefinition(defMenu);
+            for (int i = 0; i < 2; i++) (defaultMenus[i] = new TerminalMenu { Extended = i > 0 }).parseMenuDefinition(DefaultMenu(i > 0));
             allMDIs.Add("@fgA", gra);
             allMDIs.Add(FieldChargeTime, pt);
             allMDIs.Add("@fgN", grn);
@@ -71,7 +71,8 @@ namespace IngameScript
             if (argl.Length > 1)
                 foreach (LCD_Terminal smst in LCDts)
                 {
-                    if (argl[0] == smst.lcd_id)
+                    // any case: the ID in the tag is read as "Ab1" (ToArgStr), the button may send "AB1"
+                    if (argl[0].ToUpper() == smst.lcd_id.ToUpper())
                     {
                         smst.Action(argl[1]);
                         break;

@@ -6,15 +6,16 @@ namespace IngameScript
     partial class Program
     {
         // The parser of the terminal menu definitions (pure: only strings and lists, tested in SMS1.Tests).
-        // New syntax:  @site(id, Title) ... @link(site, Text) / @action(id, Text) ... @body ... @end, @title(...)
-        // Old syntax (still valid, translated): @newsite, @endsite, @titleline, @menu(a,b,c,d), @command, @alternative.
+        // New syntax (extended menu):  @site(id, Title) ... @link(site, Text) / @submenu(site, Text) / @action(id, Text) ... @body ... @end, @title(...)
+        // Old syntax (classic menu, still valid, translated): @newsite, @endsite, @titleline, @menu(a,b,c,d), @command, @alternative.
+        // The variant is chosen by the player (menu=custom / customextended); entries of the other variant are an error.
         // Parameters: between the first '(' and the last ')', split at ',', trimmed; the last one gets the rest.
 
         // a site of a menu definition
         public class SiteDef
         {
             public string Id, TitleLine, Body = "";
-            // the keys of the entries in MenuDef.Targets, "" = gap (classic @menu)
+            // the keys of the entries in MenuDef.Targets, "" = gap (classic @menu); "L" link, "S" submenu, "A" action
             public List<string> Entries = new List<string>();
         }
 
@@ -22,7 +23,7 @@ namespace IngameScript
         public class MenuDef
         {
             public List<SiteDef> Sites = new List<SiteDef>();
-            // what an entry does: "L" + id -> text, site id (sites, @alternative, @link with own text);
+            // what an entry does: "L" + id -> text, site id (sites, @alternative, @link with own text), "S" the same for @submenu;
             // "A" + id -> text, command, blocks (actions)
             public Dictionary<string, string[]> Targets = new Dictionary<string, string[]>();
             // the errors as comment lines for the CustomData, before the definition ("" = no error)
@@ -41,7 +42,7 @@ namespace IngameScript
             return result;
         }
 
-        static MenuDef ParseMenu(string definition, string headline)
+        static MenuDef ParseMenu(string definition, string headline, bool extended)
         {
             var menu = new MenuDef();
             var targets = menu.Targets;
@@ -88,11 +89,11 @@ namespace IngameScript
                     if (Is("action") && site != null) { site.Entries.Add("A" + id); newEntries = true; }
                 }
                 else if (site == null) { }
-                else if (Is("link"))
+                else if (Is("link") || Is("submenu"))
                 {
                     p = MenuParams(line, 2);
-                    // a link with its own text: an own target with that text
-                    var key = "L" + id + (p[1] == "" ? "" : "|" + p[1]);
+                    // a link (shows the site) or a submenu (opens the entries of the site); with its own text: an own target with that text
+                    var key = (Is("link") ? "L" : "S") + id + (p[1] == "" ? "" : "|" + p[1]);
                     if (p[1] != "") targets[key] = new[] { p[1], id };
                     site.Entries.Add(key);
                     newEntries = true;
@@ -107,7 +108,8 @@ namespace IngameScript
                 else if (body) site.Body += raw + "\n";
             }
             if (open != null) error("no @end: " + open.Id);
-            if (menu.Classic && newEntries) error("mixed syntax: @menu and @link/@action");
+            // the entries must fit the variant the player has chosen
+            if (extended ? menu.Classic : newEntries) error(extended ? "@menu in extended menu" : "@link/@submenu/@action in classic menu");
 
             // classic entries: a site first, then an action; unknown ids: the entry becomes a gap
             foreach (var s in menu.Sites)
@@ -116,7 +118,9 @@ namespace IngameScript
                     var e = s.Entries[i];
                     if (e != "" && e[0] == 'M') s.Entries[i] = e = (targets.ContainsKey("L" + e.Substring(1)) ? "L" : "A") + e.Substring(1);
                     string[] target;
-                    if (e != "" && (!targets.TryGetValue(e, out target) || e[0] == 'L' && !targets.ContainsKey("L" + target[1])))
+                    // a submenu without own text: the text of the site
+                    if (e != "" && e[0] == 'S' && !targets.ContainsKey(e) && targets.TryGetValue("L" + e.Substring(1), out target)) targets[e] = target;
+                    if (e != "" && (!targets.TryGetValue(e, out target) || e[0] != 'A' && !targets.ContainsKey("L" + target[1])))
                     {
                         error("unknown " + e.Substring(1).Split('|')[0] + " in " + s.Id);
                         s.Entries[i] = "";

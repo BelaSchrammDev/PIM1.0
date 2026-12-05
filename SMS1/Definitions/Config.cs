@@ -82,7 +82,7 @@ namespace IngameScript
                 + X_ShowInfoPBLcd + "=" + ShowInfoPBLcd + "\n"
                 + "  / needs an antenna\n"
                 + X_ShowDamageBlockHUD + "=" + ShowDamageBlockOnHUD + "\n"
-                + "  / s until terminals return to the main menu, 0 = never\n"
+                + "  / s until terminals return to the main page (and close the extended menu), 0 = never\n"
                 + X_KeepMenu + "=" + KEEPMENU + "\n"
                 + X_tHeadLine + "=" + tHeadLine + "\n\n"
                 + "  / mods\n";

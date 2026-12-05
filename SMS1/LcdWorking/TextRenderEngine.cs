@@ -29,6 +29,8 @@ namespace IngameScript
             // the phases of RenderStep, in this order (renderPhase++ goes to the next one)
             public enum RenderPhase { Start, ReadCommands, BuildLines, CheckPanel, ResetPages, RenderLines, Finish }
             public RenderPhase renderPhase = RenderPhase.Start;
+            // not rendered (the open extended menu of a terminal is on the panel); RenderStep returns "done" at once
+            public bool paused;
             public int icount, stepIndex, run_count, maxlines = 1, newlines, pnum = 1, plines, slines, maxl = 40, minl = 5,
                 // upper line limit for readability, from the surface height (see SetSurfaceConstants)
                 readableLines;
@@ -126,6 +128,7 @@ namespace IngameScript
             bool AdjustWith() { int omax = maxlines; int pml = maxlines; if (lfix) if (newlines == maxlines) return false; else { setLinesBounds(newlines); newlines = maxlines; return true; } int nl = 0; if (dif_wm < 0) { nl = 1 + (int)(fconst / (wconst / (with + Math.Abs(dif_wm)))); if (maxlines == nl) nl++; } else if (dif_wp > 30) { nl = 1 + (int)(fconst / (wconst / (with - dif_wp))); } else if ((maxlines * pnum) < slines) nl = (slines + 1) / pnum; if (nl > 0) { if ((nl * pnum) < slines) { nl = (slines / pnum); nl += slines - (nl * pnum); } setLinesBounds(nl); if (omax != maxlines) return true; } return false; }
             public bool RenderStep()
             {
+                if (paused) return true;
                 if (renderPhase > RenderPhase.ReadCommands && lastDisplayDefinition != displayDefinition) { renderPhase = RenderPhase.ReadCommands; slines = 0; dif_wp = 0; dif_wm = 0; lastDisplayDefinition = displayDefinition; }
                 do
                 {

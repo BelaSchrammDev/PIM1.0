@@ -21,7 +21,11 @@ namespace IngameScript
             public float maxMenuWith;
             // the parsed definition (errors: hint in the title line, comment lines in the CustomData)
             public MenuDef def;
+            // the variant: extended (up/down/ok/back) or classic (buttons 1-4), chosen by the player in the CustomData
+            public bool Extended;
             public Dictionary<string, TerminalSite> terminalSites = new Dictionary<string, TerminalSite>();
+            // the entries by their key in def.Targets (the extended menu runs the chosen one)
+            public Dictionary<string, MenuPunkt> entries = new Dictionary<string, MenuPunkt>();
             public bool parseMenuDefinition(string definition)
             {
                 if (definition.Trim() == "") return false;
@@ -30,16 +34,16 @@ namespace IngameScript
                 terminalSites.Clear();
                 mainmenu = null;
                 maxMenuWith = 0;
-                def = ParseMenu(definition, tHeadLine);
+                def = ParseMenu(definition, tHeadLine, Extended);
                 foreach (var s in def.Sites)
                 {
                     var site = new TerminalSite(this, s);
                     terminalSites[s.Id] = site;
                     if (mainmenu == null) mainmenu = site;
                 }
-                // the menu entries: "L" links to a site, "A" actions
-                var entries = new Dictionary<string, MenuPunkt>();
-                foreach (var t in def.Targets) entries[t.Key] = t.Key[0] == 'L' ? (MenuPunkt)new MenuSite(this, t.Value[0], t.Value[1]) : new MenuCommand(this, t.Value[0], t.Value[1], t.Value[2]);
+                // the menu entries: "L" links to a site, "S" submenus (a site too, opened in the extended menu), "A" actions
+                entries.Clear();
+                foreach (var t in def.Targets) entries[t.Key] = t.Key[0] != 'A' ? (MenuPunkt)new MenuSite(this, t.Value[0], t.Value[1]) : new MenuCommand(this, t.Value[0], t.Value[1], t.Value[2]);
                 MenuPunkt entry;
                 foreach (var site in terminalSites.Values)
                     foreach (var e in site.Def.Entries) site.commands.Add(entries.TryGetValue(e, out entry) ? entry : null);
