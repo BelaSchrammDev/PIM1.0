@@ -13,7 +13,7 @@ namespace IngameScript
         {
             filterGrid = Mgrid;
             GridTerminalSystem.GetBlocksOfType<IMyThrust>(th, BlockGridCheck);
-            foreach (VC v in dyDisplayableVariable.getPV(null, "WtoT").vcl) v.sF(Fm);
+            foreach (VC v in dyDisplayableVariable.getPV(null, "WtoT").vcl) v.sF(FormatMass);
             return th;
         }
         void ProcessThruster(IMyThrust thrustBlock)

@@ -15,7 +15,7 @@ namespace IngameScript
         //TS
         public abstract class TextRenderEngine : dyBlockDisplayable
         {
-            VC ic = new VC('R', "@fIC", Fd);
+            VC ic = new VC('R', "@fIC", FormatDouble);
             MDIs curlines = new MDIs(12);
             public IMyCubeGrid tsg;
             public List<List<dyMultiDisplayLine>> displayLines = new List<List<dyMultiDisplayLine>>();
@@ -485,7 +485,7 @@ namespace IngameScript
                     {
                         if (!hw) writeTitle_ifTrue(command, title);
                         hw = true;
-                        if (command.ifDisplayGrid(pv.pcg)) command.listDy.Add(pv);
+                        if (command.ifDisplayGrid(pv.BlockCubeGrid)) command.listDy.Add(pv);
                     }
                 }
                 WriteList(command);
@@ -582,7 +582,7 @@ namespace IngameScript
                     foreach (dyDisplayableVariable p in pvl)
                         if (p.isID(o, t) && command.ifFilter(p.Name))
                         {
-                            if (!command.ifDisplayGrid(p.pcg)) continue;
+                            if (!command.ifDisplayGrid(p.BlockCubeGrid)) continue;
                             powerValueList.Add(p);
                         }
                     if (command.is_Sort) powerValueList.Sort();
@@ -599,7 +599,7 @@ namespace IngameScript
                 }
                 if (checkError(command, powerValueList.Count)) return;
                 command.headLineString = PowerTableHeadline(command.style, o, t == 'g');
-                if (powerValueList.Count < 2 && powerValueList[0].pcg != null) command.titleString += " " + powerValueList[0].pcg.CustomName;
+                if (powerValueList.Count < 2 && powerValueList[0].BlockCubeGrid != null) command.titleString += " " + powerValueList[0].BlockCubeGrid.CustomName;
                 writeTitle_ifTrue(command);
                 writeHeadLine_ifTrue(command);
                 writeLine_ifTrue(command);

@@ -36,7 +36,7 @@ namespace IngameScript
                 sD("@fMJ", mjd, 20);
                 sV('I', iEF() ? mi : 0, ci, pv);
                 sV('S', jumpDrive.MaxStoredPower, jumpDrive.CurrentStoredPower, pv);
-                sT(FieldChargeTime, ci > 0 ? fT((jumpDrive.MaxStoredPower - jumpDrive.CurrentStoredPower) / ci) : " ", 20);
+                sT(FieldChargeTime, ci > 0 ? FormatTime((jumpDrive.MaxStoredPower - jumpDrive.CurrentStoredPower) / ci) : " ", 20);
                 sT("@fSt", iEF() ? jumpDrive.Status.ToString() : "Offline", 20);
             }
         }

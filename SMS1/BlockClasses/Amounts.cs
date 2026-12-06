@@ -27,7 +27,7 @@ namespace IngameScript
                 setName(name);
                 sT("@fG", name);
                 changeNeed(ChangeType.Cargouse_add);
-                addAmountVC(Fv, "@fVC");
+                addAmountVC(FormatVolume, "@fVC");
             }
             public void setUse(float current, float max)
             {
@@ -73,11 +73,11 @@ namespace IngameScript
                 setName(sy.name);
                 if (sy.IfItemtypeOreOrIngot())
                 {
-                    if (sy.IsItemVolumetype()) aF = Fv;
-                    else if (sy.IsItemMasstype()) aF = Fm;
-                    else aF = Fdp;
+                    if (sy.IsItemVolumetype()) aF = FormatVolume;
+                    else if (sy.IsItemMasstype()) aF = FormatMass;
+                    else aF = FormatDoubleWithConversion;
                 }
-                else aF = Fd;
+                else aF = FormatDouble;
                 addAmountVC(aF);
                 amountVC.C = -1;
                 changeNeed(ChangeType.Inventar_add);
@@ -104,7 +104,7 @@ namespace IngameScript
                 {
                     av = sy.GetVolume(amountVC.C);
                     am = sy.GetMass(amountVC.C);
-                    sT("@fAmV", Fv(av));
+                    sT("@fAmV", FormatVolume(av));
                     sM("@fAmM", am);
                     changeNeed(ChangeType.Inventar_change_amount);
                 }
@@ -115,7 +115,7 @@ namespace IngameScript
         class IPrio : dyAmount
         {
             public string type;
-            IPrio(string tstr, int pr = 0) { setName(tstr); type = tstr; addAmountVC(Fd); amountVC.C = pr; amountVC.M = 100; changeNeed(ChangeType.Ingotprio_add); }
+            IPrio(string tstr, int pr = 0) { setName(tstr); type = tstr; addAmountVC(FormatDouble); amountVC.C = pr; amountVC.M = 100; changeNeed(ChangeType.Ingotprio_add); }
             public void setPrio(int newIngotprio)
             {
                 del = false;

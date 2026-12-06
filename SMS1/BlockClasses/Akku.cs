@@ -32,8 +32,8 @@ namespace IngameScript
                     var s = batt.CurrentStoredPower;
                     var chrg = i - o;
                     if (vs.R > 99.9) ptc.UD();
-                    else if (chrg > 0) lst = "charged in " + fT((batt.MaxStoredPower - s) / chrg);
-                    else if ((chrg < 0) && ptc.ifS(false)) lst = "dischr. in " + fT(s / (o - i));
+                    else if (chrg > 0) lst = "charged in " + FormatTime((batt.MaxStoredPower - s) / chrg);
+                    else if ((chrg < 0) && ptc.ifS(false)) lst = "dischr. in " + FormatTime(s / (o - i));
                 }
                 else lst = "Battery off";
                 sT(FieldChargeTime, lst);

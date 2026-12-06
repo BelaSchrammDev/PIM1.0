@@ -121,7 +121,7 @@ namespace IngameScript
                 {
                     VC v = pv.getVC('h');
                     v.C = v.M;
-                    v.M = gn(pv.pcg);
+                    v.M = gn(pv.BlockCubeGrid);
                 }
             dyDisplayableVariable.RefreshVar();
             PT();

@@ -35,7 +35,7 @@ namespace IngameScript
                 sV('H', capa, fill, pv);
                 sV('S', (capa * 0.005f) / 3600, mwh, pv);
                 aRS(mwh);
-                sT(FieldChargeTime, (he.Enabled && he.CurrentOutput > 0 && frt < 100) ? "empty in " + fT(mwh / he.CurrentOutput) : "---", 35);
+                sT(FieldChargeTime, (he.Enabled && he.CurrentOutput > 0 && frt < 100) ? "empty in " + FormatTime(mwh / he.CurrentOutput) : "---", 35);
                 base.getPCvar(pv);
             }
         }

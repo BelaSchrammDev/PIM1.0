@@ -44,7 +44,7 @@ namespace IngameScript
             public override void Display()
             {
                 sM("@fIG", brennstoff, 23);
-                sT(FieldChargeTime, m.CurrentOutput > 0 ? fT((brennstoff * eff) / m.CurrentOutput) : "----", 25);
+                sT(FieldChargeTime, m.CurrentOutput > 0 ? FormatTime((brennstoff * eff) / m.CurrentOutput) : "----", 25);
                 base.Display();
             }
         }

@@ -16,7 +16,7 @@ namespace IngameScript
         public abstract class dyBlock : dyBlockDisplayable
         {
             public Parameter pms = new Parameter(); IMyCubeGrid mcg = null; string sdi = ""; public IMyTerminalBlock tb; public string bt = "xxx"; public string bs = "xxx"; List<inventarList> invs = new List<inventarList>();
-            public inventarList readInventarList(dyDisplayableVariable p, int i = 0, char c = 'F') { inventarList iv = getInventarList(i); if (iv == null) { var niv = tb.GetInventory(i); if (niv == null) return null; iv = new inventarList(i, niv, new VC(c, "@fF" + i, Fv)); invs.Add(iv); add_to_VC(iv.volume); } iv.RefreshInventoryItems(mcg, p); return iv; }
+            public inventarList readInventarList(dyDisplayableVariable p, int i = 0, char c = 'F') { inventarList iv = getInventarList(i); if (iv == null) { var niv = tb.GetInventory(i); if (niv == null) return null; iv = new inventarList(i, niv, new VC(c, "@fF" + i, FormatVolume)); invs.Add(iv); add_to_VC(iv.volume); } iv.RefreshInventoryItems(mcg, p); return iv; }
             public inventarList getInventarList(int i = 0) { foreach (var x in invs) if (x.id == i) return x; return null; }
             public string[] getDetailedInfo() { if (sdi != tb.DetailedInfo) { return tb.DetailedInfo.Split('\n'); } return new string[] { }; }
             public void getBlockDefinition() { bs = tb.BlockDefinition.SubtypeName; bt = tb.BlockDefinition.TypeIdString; bt = bt.Substring(bt.IndexOf("_") + 1); }
@@ -176,7 +176,7 @@ namespace IngameScript
                         float tm = getIntegerWithBounds(dis[1]);
                         float ts = getIntegerWithBounds(dis[2]);
                         float tg = (ts / 3600) + (tm / 60) + getIntegerWithBounds(dis[0]);
-                        r = fT(tg);
+                        r = FormatTime(tg);
                     }
                 }
                 return r;

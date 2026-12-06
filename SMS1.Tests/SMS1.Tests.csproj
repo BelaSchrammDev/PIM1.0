@@ -27,6 +27,7 @@
     <Compile Include="..\Share\Common\ItemTypes.cs" Link="Linked\ItemTypes.cs" />
     <Compile Include="..\SMS1\Definitions\DefaultMenu.cs" Link="Linked\DefaultMenu.cs" />
     <Compile Include="..\SMS1\Definitions\Strings.cs" Link="Linked\Strings.cs" />
+    <Compile Include="..\SMS1\Tools\Format.cs" Link="Linked\Format.cs" />
     <Compile Include="..\Share\NetWorking\NetWorkingScripts.cs" Link="Linked\NetWorkingScripts.cs" />
   </ItemGroup>
 
