@@ -148,14 +148,16 @@ namespace IngameScript.Tests
             var menu = Program.Parse(Program.DefaultMenuExtendedDefinition);
             Assert.AreEqual("", menu.Errors);
             Assert.IsFalse(menu.Classic);
-            Assert.AreEqual(18, menu.Sites.Count);
-            // the same names as the buttons of the classic main page (the aliases of @alternative are not in the extended menu)
-            CollectionAssert.AreEqual(new[] { "LMAIN|Mainpage", "SINV_COMP|Inventory Dockings", "SPRODUCTION", "SENERGY", "SLUEFTER|Hydrogen Oxygen" }, Site(menu, "MAIN").Entries);
-            Assert.AreEqual("Production Damage", menu.Targets["SPRODUCTION"][0]);
+            Assert.AreEqual(19, menu.Sites.Count);
+            // the main page: inventory, production, energy and the rest in misc (the aliases of @alternative are not in the extended menu)
+            CollectionAssert.AreEqual(new[] { "LMAIN|Mainpage", "SINV_COMP|Inventory", "SPRODUCTION|Production", "SENERGY", "SMISC" }, Site(menu, "MAIN").Entries);
+            CollectionAssert.AreEqual(new[] { "LDAMAGE", "LDOCKING" }, Site(menu, "MISC").Entries);
+            CollectionAssert.AreEqual(new[] { "LENERGY|Overview", "LBATTERYS", "LREACTORS", "LSOLARWIND", "SLUEFTER|Gases" }, Site(menu, "ENERGY").Entries);
+            CollectionAssert.AreEqual(new[] { "LINV_COMP", "LINV_ORE_INGOT", "LINV_TOOL" }, Site(menu, "INV_COMP").Entries);
             Assert.IsFalse(menu.Targets.ContainsKey("LINV_DOCK"));
             Assert.IsFalse(menu.Targets.ContainsKey("LHOXY"));
             StringAssert.DoesNotMatch(Program.DefaultMenuExtendedDefinition, new System.Text.RegularExpressions.Regex("@alternative"));
-            CollectionAssert.AreEqual(new[] { "LPRODUCTION|Overview", "LDAMAGE", "SPROD_REF", "SPROD_ASS" }, Site(menu, "PRODUCTION").Entries);
+            CollectionAssert.AreEqual(new[] { "LPRODUCTION|Overview", "SPROD_REF", "SPROD_ASS" }, Site(menu, "PRODUCTION").Entries);
             CollectionAssert.AreEqual(new[] { "LPROD_REF", "ACTRL_REF", "ANOCTRL_REF", "LRESPRIO" }, Site(menu, "PROD_REF").Entries);
             Assert.AreEqual("PIM:ctrl_ref", menu.Targets["ACTRL_REF"][1]);
             // TerminalMenu reads text, command, blocks of an action and text, site of a link or submenu
@@ -168,7 +170,7 @@ namespace IngameScript.Tests
             while (todo.Count > 0)
                 foreach (var e in Site(menu, todo.Dequeue()).Entries)
                     if (e[0] != 'A' && reached.Add(menu.Targets[e][1])) todo.Enqueue(menu.Targets[e][1]);
-            Assert.AreEqual(18, reached.Count);
+            Assert.AreEqual(19, reached.Count);
             // the bodies and title lines are the same as in the classic menu
             foreach (var s in Program.Parse(Program.DefaultMenuDefinition, false).Sites)
             {

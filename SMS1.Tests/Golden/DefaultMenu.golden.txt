@@ -24,7 +24,7 @@ invman(sort,style 3,nomessage)
   @alternative(inv_dock,Inventory Dockings)
   @body
 
-    inventory(component,sort,zero,fillbar,noline,style 2)
+    inventory[-prototech](component,sort,zero,fillbar,noline,style 2)
   @endsite
 
   / =================================

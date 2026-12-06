@@ -25,18 +25,20 @@
                 X_Line + "@command(ctrl_ref,Control_all Refinerys,#ctrl_ref#)\n@command(ctrl_ass,Control_all Assemblers,#ctrl_ass#)\n@command(ctrl_all,Control_all Production,#ctrl_all#)\n@command(noctrl_ref,Control_no Refinerys,#noctrl_ref#)\n@command(noctrl_ass,Control_no Assemblers,#noctrl_ass#)\n\n" +
                 X_Line + "@titleline(" + tHeadLine + ")\n\n" +
                 DefaultSite(x, "main,MainMenu)\n  @titleline(@maingridname,,< Terminal Mainpage >,,@time,@date", "inv_dock,production,energy,hoxy",
-                    "main:Mainpage,+inv_comp:Inventory Dockings,+production,+energy,+luefter:Hydrogen Oxygen", "\n\ninvman(sort,style 3,nomessage)") +
+                    "main:Mainpage,+inv_comp:Inventory,+production:Production,+energy,+misc", "\n\ninvman(sort,style 3,nomessage)") +
+                // the extended menu only: what is not inventory, production or energy (the submenu needs no body)
+                (x ? DefaultSite(x, "misc,Misc", "", "damage,docking", "") : "") +
                 DefaultSite(x, "inv_comp,Components", "inv_ore_ingot,inv_tool,docking,main)\n  @alternative(inv_dock,Inventory Dockings",
-                    "inv_comp,inv_ore_ingot,inv_tool,docking", "\n|inventory(component,sort,zero,fillbar,noline,style 2)") +
+                    "inv_comp,inv_ore_ingot,inv_tool", "\n|inventory[-prototech](component,sort,zero,fillbar,noline,style 2)") +
                 DefaultSite(x, "damage,Damage", ",prod_ref,prod_ass,main", "", "|damage_b(style 3)") +
-                DefaultSite(x, "production,Production Damage", "damage,prod_ref,prod_ass,main", "production:Overview,damage,+prod_ref,+prod_ass", "\n|refinerys\n|assemblers") +
+                DefaultSite(x, "production,Production Damage", "damage,prod_ref,prod_ass,main", "production:Overview,+prod_ref,+prod_ass", "\n|refinerys\n|assemblers") +
                 DefaultSite(x, "prod_ref,Refinerys", "ctrl_ref,noctrl_ref,resprio,production", "prod_ref,#ctrl_ref,#noctrl_ref,resprio", "\n|refinerys\n|oreprio(sort amount,col 3)") +
                 DefaultSite(x, "prod_ass,Assemblers", "ctrl_ass,noctrl_ass,,production", "prod_ass,#ctrl_ass,#noctrl_ass", "\n|assemblers") +
                 DefaultSite(x, "resprio,Resources Oreprio", "prod_ref,,production,main", "", "|resources(style 3)\n|oreprio(sort amount,col 3)") +
                 DefaultSite(x, "inv_ore_ingot,Ores Ingots", "inv_comp,inv_tool,docking,main", "", "\n|inventory(sort,Ore,Ingot)") +
                 DefaultSite(x, "inv_tool,Tools Utils", "inv_comp,inv_ore_ingot,docking,main", "", "\n|inventory(sort,cash,utils,ammo)") +
                 DefaultSite(x, "docking,Dockings", "inv_comp,inv_ore_ingot,inv_tool,main", "", "\n|dockings(sort)") +
-                DefaultSite(x, "energy,Energy", "batterys,reactors,solarwind,main", "energy:Overview,batterys,reactors,solarwind", "|energy_p|energy(consumption)") +
+                DefaultSite(x, "energy,Energy", "batterys,reactors,solarwind,main", "energy:Overview,batterys,reactors,solarwind,+luefter:Gases", "|energy_p|energy(consumption)") +
                 DefaultSite(x, "batterys,Batterys", "energy,reactors,solarwind,main", "", "|batterys(sort)") +
                 DefaultSite(x, "reactors,Reactors H.Engines", "energy,batterys,solarwind,main", "", "\n|reactors(sort,style 3)\n|hydroengines(style 3)") +
                 DefaultSite(x, "solarwind,Solar Wind", "energy,batterys,reactors,main", "", "|solar(gridname,style 4)|wind(gridname,style 4)") +
