@@ -12,57 +12,60 @@ namespace IngameScript
 {
     partial class Program
     {
-        //VC
-        public class VC
+        // a value with its maximum (e.g. stored power and capacity of a battery), shown in the templates by four fields:
+        // FieldKey the current value, FieldKey_M the maximum, FieldKey_B a bar, FieldKey_R the percentage
+        public class GaugeValue
         {
-            Func<double, string> _FormatFunction;
-            public char id = '#';
-            public string mS = "#";
-            public double R, M, C, m = -1, c = -1;
-            public MDIs mC = new MDIs(pW);
-            MDIs mM = new MDIs(pW, false, "()");
-            MDIbar mB = new MDIbar();
-            MDIs mR = new MDIs(zW);
-            public VC(char iid)
+            Func<double, string> _format;
+            // the kind of value ('S' stored power, 'V' volume, ...), found by getVC
+            public char Id;
+            public string FieldKey;
+            public double Max, Current, Percent;
+            // the values the fields show: formatted again only when they change
+            double _shownMax = -1, _shownCurrent = -1;
+            public MDIs CurrentItem = new MDIs(pW);
+            MDIs _maxItem = new MDIs(pW, false, "()");
+            MDIbar _barItem = new MDIbar();
+            MDIs _percentItem = new MDIs(zW);
+            public GaugeValue(char id)
             {
-                id = iid; if ("xXyYzZ".Contains(id)) { mS = ("@" + id + (id < 'x' ? "+" : "-") + "THRUST").ToUpper(); _FormatFunction = FormatNewton; } else { _FormatFunction = FormatPower; }
+                Id = id;
+                if ("xXyYzZ".Contains(id)) { FieldKey = ("@" + id + (id < 'x' ? "+" : "-") + "THRUST").ToUpper(); _format = FormatNewton; } else { _format = FormatPower; }
                 switch (id)
                 {
-                    case '#': mS = "@f#"; _FormatFunction = FormatDouble; break;
-                    case 'h': mS = "@fH"; _FormatFunction = FormatDouble; break;
-                    case 't': mS = "@fET"; _FormatFunction = FormatNewton; break;
-                    case 'G': mS = "@SPEED"; _FormatFunction = FormatSpeed_MeterProSec; break;
-                    case 'm': mS = "@MPHSPEED"; _FormatFunction = FormatSpeed_MilesProHour; break;
-                    case 'k': mS = "@KMHSPEED"; _FormatFunction = FormatSpeed_KmProHour; break;
-                    case 'M': mS = "@fM"; break;
-                    case 'S': mS = "@fS"; _FormatFunction = FormatPowerPerHous; break;
-                    case 'E': mS = "@fO"; break;
-                    case 'I': mS = "@fI"; break;
-                    case 'V': mS = "@fV"; _FormatFunction = FormatVolume; break;
-                    case 'H': case 'O': case 'C': mS = "@fV" + id; _FormatFunction = FormatVolume; break;
+                    case '#': FieldKey = "@f#"; _format = FormatDouble; break;
+                    case 'h': FieldKey = "@fH"; _format = FormatDouble; break;
+                    case 't': FieldKey = "@fET"; _format = FormatNewton; break;
+                    case 'G': FieldKey = "@SPEED"; _format = FormatSpeed_MeterProSec; break;
+                    case 'm': FieldKey = "@MPHSPEED"; _format = FormatSpeed_MilesProHour; break;
+                    case 'k': FieldKey = "@KMHSPEED"; _format = FormatSpeed_KmProHour; break;
+                    case 'M': FieldKey = "@fM"; break;
+                    case 'S': FieldKey = "@fS"; _format = FormatPowerPerHous; break;
+                    case 'E': FieldKey = "@fO"; break;
+                    case 'I': FieldKey = "@fI"; break;
+                    case 'V': FieldKey = "@fV"; _format = FormatVolume; break;
+                    case 'H': case 'O': case 'C': FieldKey = "@fV" + id; _format = FormatVolume; break;
                 }
             }
-            public VC(char iid, string w, Func<double, string> f) { id = iid; mS = w; _FormatFunction = f; }
-            public string gFs(char t = 'C') { string r = mS; switch (t) { case 'M': r += "_M"; break; case 'B': r += "_B"; break; case 'R': r += "_R"; break; } return r; }
-            public void addm(Dictionary<string, MDI> mL)
+            public GaugeValue(char id, string fieldKey, Func<double, string> format) { Id = id; FieldKey = fieldKey; _format = format; }
+            public void AddFieldsTo(Dictionary<string, MDI> fields)
             {
-                mL.Add(mS, mC);
-                mL.Add(gFs('M'), mM);
-                mL.Add(gFs('B'), mB);
-                mL.Add(gFs('R'), mR);
+                fields.Add(FieldKey, CurrentItem);
+                fields.Add(FieldKey + "_M", _maxItem);
+                fields.Add(FieldKey + "_B", _barItem);
+                fields.Add(FieldKey + "_R", _percentItem);
             }
-            public void calc()
+            public void UpdateFields()
             {
-                if (m != M) mM.sT(_FormatFunction(M));
-                if (c != C) mC.sT(_FormatFunction(C));
-                c = C;
-                m = M;
-                if (M != 0) R = (C * 100) / M;
-                else R = 0;
-                mB.sB((int)Math.Round(R, 0));
-                mR.sZ(R);
+                if (_shownMax != Max) _maxItem.sT(_format(Max));
+                if (_shownCurrent != Current) CurrentItem.sT(_format(Current));
+                _shownCurrent = Current;
+                _shownMax = Max;
+                Percent = Max != 0 ? Current * 100 / Max : 0;
+                _barItem.sB((int)Math.Round(Percent, 0));
+                _percentItem.sZ(Percent);
             }
-            public void sF(Func<double, string> q) { _FormatFunction = q; }
+            public void SetFormat(Func<double, string> format) { _format = format; }
         }
         //PV
         public class dyDisplayableVariable : dyBlockDisplayable
@@ -82,9 +85,9 @@ namespace IngameScript
                 if (ts == "Total") tc = '_';
                 else changeNeed(ChangeType.PV_add);
             }
-            public bool isID(string i, char t) { if (t != tc) return false; foreach (VC v in vcl) if (i.Contains(v.id)) return true; return false; }
-            void AddCopy(dyDisplayableVariable opv) { foreach (VC v in opv.vcl) aV(v.id, v.M, v.C); }
-            void AddCopy(dyDisplayableVariable opv, string f) { foreach (VC v in opv.vcl) if (f.Contains(v.id)) aV(v.id, v.M, v.C); }
+            public bool isID(string i, char t) { if (t != tc) return false; foreach (GaugeValue v in vcl) if (i.Contains(v.Id)) return true; return false; }
+            void AddCopy(dyDisplayableVariable opv) { foreach (GaugeValue v in opv.vcl) aV(v.Id, v.Max, v.Current); }
+            void AddCopy(dyDisplayableVariable opv, string f) { foreach (GaugeValue v in opv.vcl) if (f.Contains(v.Id)) aV(v.Id, v.Max, v.Current); }
             public override void Display() { if (BlockCubeGrid != null) sT("@fG", BlockCubeGrid.CustomName); base.Display(); }
             public static dyDisplayableVariable getPV(IMyCubeGrid cg, string bt, bool create = true, string v = "")
             {
@@ -129,10 +132,10 @@ namespace IngameScript
                     if (pv.Name.EndsWith("Thrust") && pv.tc == 's')
                         wp.AddCopy(pv);
 
-                foreach (VC v in wp.vcl)
+                foreach (GaugeValue v in wp.vcl)
                 {
-                    v.C = naturalGravity == 0 ? 0 : v.M / naturalGravity;
-                    v.M = shipTotalMass == 0 ? 1 : shipTotalMass;
+                    v.Current = naturalGravity == 0 ? 0 : v.Max / naturalGravity;
+                    v.Max = shipTotalMass == 0 ? 1 : shipTotalMass;
                 }
 
                 foreach (dyDisplayableVariable pv in pvl) pv.Refresh();

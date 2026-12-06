@@ -15,7 +15,7 @@ namespace IngameScript
         //TS
         public abstract class TextRenderEngine : dyBlockDisplayable
         {
-            VC ic = new VC('R', "@fIC", FormatDouble);
+            GaugeValue ic = new GaugeValue('R', "@fIC", FormatDouble);
             MDIs curlines = new MDIs(12);
             public IMyCubeGrid tsg;
             public List<List<dyMultiDisplayLine>> displayLines = new List<List<dyMultiDisplayLine>>();
@@ -37,14 +37,14 @@ namespace IngameScript
             public bool booting = true, lfix = true,
                 // set before a scan, reset when the scan finds the display again
                 Obsolete;
-            public TextRenderEngine() { addChangeType = ChangeType.Display_add; nameChangeType = ChangeType.Display_name; curlines.sD(0); MDIs.Add("@fCL", curlines); ic.addm(MDIs); vcl.Add(ic); addChange(); }
+            public TextRenderEngine() { addChangeType = ChangeType.Display_add; nameChangeType = ChangeType.Display_name; curlines.sD(0); MDIs.Add("@fCL", curlines); ic.AddFieldsTo(MDIs); vcl.Add(ic); addChange(); }
             public override void Display()
             {
                 // für speed variablen
                 foreach (var c in "Gkm")
                 {
-                    VC v = getVC(c);
-                    if (v != null) v.C = shipSpeed;
+                    GaugeValue v = getVC(c);
+                    if (v != null) v.Current = shipSpeed;
                 }
                 base.Display();
             }
@@ -223,7 +223,7 @@ namespace IngameScript
                                         var opls = ingotprio.Keys.ToArray();
                                         for (int i = 0; i < opls.Length; i++)
                                         {
-                                            foreach (IPrio p in ingotprio[opls[i]]) if (p.amountVC.C > 0) command.listDy.Add(p);
+                                            foreach (IPrio p in ingotprio[opls[i]]) if (p.amountVC.Current > 0) command.listDy.Add(p);
                                             writeTitle_ifTrue(command, "Orepriority " + opls[i]);
                                             if (command.listDy.Count > 0) WriteList(command);
                                             else writeX(",no current prio,");
@@ -283,7 +283,7 @@ namespace IngameScript
                             if (pageText != "") pages.Add(pageText);
                             renderPhase++;
                             break;
-                        case RenderPhase.Finish: run_count++; if (AdjustWith()) { renderPhase = RenderPhase.ReadCommands; return true; } writeToPanel(); dif_wp = 0; dif_wm = 0; ic.C = icount; ic.M = instructionLimit; icount = 0; curlines.sD(maxlines); stepIndex = 0; renderPhase = RenderPhase.ResetPages; Refresh(); foreach (DP w in displayCommands) if (w.checkChangeStats(cdsdt)) { renderPhase = RenderPhase.ReadCommands; } return true;
+                        case RenderPhase.Finish: run_count++; if (AdjustWith()) { renderPhase = RenderPhase.ReadCommands; return true; } writeToPanel(); dif_wp = 0; dif_wm = 0; ic.Current = icount; ic.Max = instructionLimit; icount = 0; curlines.sD(maxlines); stepIndex = 0; renderPhase = RenderPhase.ResetPages; Refresh(); foreach (DP w in displayCommands) if (w.checkChangeStats(cdsdt)) { renderPhase = RenderPhase.ReadCommands; } return true;
                     }
                 } while (!IsBudgetUsedUp()); return true;
             }
@@ -297,7 +297,7 @@ namespace IngameScript
             void AddValueTemplates(DP command, string field, string prefix = "@fN,@fG,") { AddStyleTemplates(command, ValueTemplate, field, prefix); }
             void AddValueTemplates(string t, DP command, string sC, string s = "@fN,@fG,") { if (command.FieldTemplates.Count > 0) return; writeTitle_ifTrue(command, t); AddValueTemplates(command, sC, s); }
             Dictionary<char, string> Y = new Dictionary<char, string> { { 'F', "Cargo" }, { '0', "Cargo in" }, { '1', "Cargo out" }, { 'S', "Stored" }, { 'M', "Available" }, { 'E', "Output" }, { 'I', "Input" } };
-            void AddPowerCargoTemplate(DP command, dyBlockDisplayable d, char c) { VC v = d.getVC(c, false); if (v != null) { var sv = v.gFs(); command.FieldTemplates.Add(Y[c] + ":(30)," + sv + "," + sv + "_B(filled)," + sv + "_R"); } }
+            void AddPowerCargoTemplate(DP command, dyBlockDisplayable d, char c) { GaugeValue v = d.getVC(c, false); if (v != null) { var sv = v.FieldKey; command.FieldTemplates.Add(Y[c] + ":(30)," + sv + "," + sv + "_B(filled)," + sv + "_R"); } }
             void addFieldTemplates_HOXY(DP command)
             {
                 var c = command.cm[0];
@@ -429,7 +429,7 @@ namespace IngameScript
                 command.listDy.Clear();
                 if (li) writeLine_ifTrue(command);
             }
-            void SPEED(DP command) { var sp = "@"; var c = 'G'; int y = command.style; if (command.ifOption("KMH")) { c = 'k'; sp += "KMH"; } else if (command.ifOption("MPH")) { c = 'm'; sp += "MPH"; } sp += "SPEED"; add_to_VC(c).M = command.ms; writeX("Speed:" + (y == 4 ? "(30)" : "") + ",," + sp + "(0)"); if (y == 4) writeX("Maxspeed:(30),," + sp + "_M(0)"); if (y > 1) writeX(sp + "_B(filled)" + (y > 2 ? "," + sp + "_R" : "")); writeLine_ifTrue(command); }
+            void SPEED(DP command) { var sp = "@"; var c = 'G'; int y = command.style; if (command.ifOption("KMH")) { c = 'k'; sp += "KMH"; } else if (command.ifOption("MPH")) { c = 'm'; sp += "MPH"; } sp += "SPEED"; add_to_VC(c).Max = command.ms; writeX("Speed:" + (y == 4 ? "(30)" : "") + ",," + sp + "(0)"); if (y == 4) writeX("Maxspeed:(30),," + sp + "_M(0)"); if (y > 1) writeX(sp + "_B(filled)" + (y > 2 ? "," + sp + "_R" : "")); writeLine_ifTrue(command); }
             bool Ft(DP command, dyBlock p)
             {
                 var g = (GasTank)p;

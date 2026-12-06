@@ -19,20 +19,20 @@ namespace IngameScript
             const int TPMax = 2;
             public int id;
             IMyInventory inv;
-            public VC volume = null;
+            public GaugeValue volume = null;
             public Dictionary<MyItemType, float> items = new Dictionary<MyItemType, float>();
             MyItemType[] tp = new MyItemType[TPMax];
             bool[] tpb = new bool[TPMax];
-            public inventarList(int iid, IMyInventory i, VC iv) { id = iid; inv = i; volume = iv; }
+            public inventarList(int iid, IMyInventory i, GaugeValue iv) { id = iid; inv = i; volume = iv; }
             public float gA(MyItemType y) { if (items.ContainsKey(y)) return items[y]; return 0; }
             public float gA(int i) { return (i < TPMax && tpb[i]) ? gA(tp[i]) : 0; }
             public MyItemType gIT(int i) { if (i < TPMax && tpb[i]) return tp[i]; else return leer; }
             public String gISt(int i) { if (i < TPMax && tpb[i]) return tp[i].SubtypeId; return ""; }
             public void RefreshInventoryItems(IMyCubeGrid grid, dyDisplayableVariable p)
             {
-                volume.C = inv.CurrentVolume.RawValue / 1000;
-                volume.M = inv.MaxVolume.RawValue / 1000;
-                p.aV('C', volume.M, volume.C);
+                volume.Current = inv.CurrentVolume.RawValue / 1000;
+                volume.Max = inv.MaxVolume.RawValue / 1000;
+                p.aV('C', volume.Max, volume.Current);
                 var its = new List<MyInventoryItem>();
                 inv.GetItems(its);
                 gII(its, items);

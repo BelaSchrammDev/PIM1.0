@@ -119,9 +119,9 @@ namespace IngameScript
             foreach (var pv in pvl)
                 if (pv.Name == DamageBlocks)
                 {
-                    VC v = pv.getVC('h');
-                    v.C = v.M;
-                    v.M = gn(pv.BlockCubeGrid);
+                    GaugeValue v = pv.getVC('h');
+                    v.Current = v.Max;
+                    v.Max = gn(pv.BlockCubeGrid);
                 }
             dyDisplayableVariable.RefreshVar();
             PT();

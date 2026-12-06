@@ -35,7 +35,7 @@ namespace IngameScript
             public override void getPCvar(dyDisplayableVariable pv)
             {
                 var gi = readInventarList(pv);
-                ms = gi.volume.M / mq;
+                ms = gi.volume.Max / mq;
                 brennstoff = gi.gA(0);
                 sV('S', ms * eff, brennstoff * eff, pv);
                 aRS(brennstoff * eff);

@@ -85,7 +85,7 @@ namespace IngameScript
                     foreach (IPrio ip in ingotprio[t])
                     {
                         if (ip.del) ip.setPrio(0);
-                        ip.amountVC.M = max;
+                        ip.amountVC.Max = max;
                         ip.Display();
                     }
             }

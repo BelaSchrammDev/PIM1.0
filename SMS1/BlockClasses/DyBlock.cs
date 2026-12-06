@@ -16,7 +16,7 @@ namespace IngameScript
         public abstract class dyBlock : dyBlockDisplayable
         {
             public Parameter pms = new Parameter(); IMyCubeGrid mcg = null; string sdi = ""; public IMyTerminalBlock tb; public string bt = "xxx"; public string bs = "xxx"; List<inventarList> invs = new List<inventarList>();
-            public inventarList readInventarList(dyDisplayableVariable p, int i = 0, char c = 'F') { inventarList iv = getInventarList(i); if (iv == null) { var niv = tb.GetInventory(i); if (niv == null) return null; iv = new inventarList(i, niv, new VC(c, "@fF" + i, FormatVolume)); invs.Add(iv); add_to_VC(iv.volume); } iv.RefreshInventoryItems(mcg, p); return iv; }
+            public inventarList readInventarList(dyDisplayableVariable p, int i = 0, char c = 'F') { inventarList iv = getInventarList(i); if (iv == null) { var niv = tb.GetInventory(i); if (niv == null) return null; iv = new inventarList(i, niv, new GaugeValue(c, "@fF" + i, FormatVolume)); invs.Add(iv); add_to_VC(iv.volume); } iv.RefreshInventoryItems(mcg, p); return iv; }
             public inventarList getInventarList(int i = 0) { foreach (var x in invs) if (x.id == i) return x; return null; }
             public string[] getDetailedInfo() { if (sdi != tb.DetailedInfo) { return tb.DetailedInfo.Split('\n'); } return new string[] { }; }
             public void getBlockDefinition() { bs = tb.BlockDefinition.SubtypeName; bt = tb.BlockDefinition.TypeIdString; bt = bt.Substring(bt.IndexOf("_") + 1); }
@@ -35,11 +35,11 @@ namespace IngameScript
         //Damageblocks
         class dyDamageBlock : dyBlock
         {
-            VC h;
-            public dyDamageBlock(IMyTerminalBlock t) { addChangeType = ChangeType.Damage_add; nameChangeType = ChangeType.Damage_name; if (ShowDamageBlockOnHUD) t.ShowOnHUD = true; tb = t; getBlockDefinition(); setBlockTypeFields(); bt = DamageBlocks; addChange(); h = getVC('h'); h.M = 1f; }
+            GaugeValue h;
+            public dyDamageBlock(IMyTerminalBlock t) { addChangeType = ChangeType.Damage_add; nameChangeType = ChangeType.Damage_name; if (ShowDamageBlockOnHUD) t.ShowOnHUD = true; tb = t; getBlockDefinition(); setBlockTypeFields(); bt = DamageBlocks; addChange(); h = getVC('h'); h.Max = 1f; }
             public override void remove() { addChange(); tb.ShowOnHUD = false; }
             float gH() { IMySlimBlock s = tb.CubeGrid.GetCubeBlock(tb.Position); return (s.BuildIntegrity - s.CurrentDamage) / s.MaxIntegrity; }
-            public override void getPCvar(dyDisplayableVariable pv) { h.C = gH(); sV('h', 1, h.C, pv); }
+            public override void getPCvar(dyDisplayableVariable pv) { h.Current = gH(); sV('h', 1, h.Current, pv); }
         }
         //Py
         public abstract class dyBlockFunctional : dyBlock
@@ -50,7 +50,7 @@ namespace IngameScript
         //Mi
         public abstract class dyBlockPowerConsumer : dyBlockFunctional
         {
-            VC vci; public bool IsW = true;
+            GaugeValue vci; public bool IsW = true;
             public dyBlockPowerConsumer() { vci = getVC('I'); }
             public void sI(dyDisplayableVariable pv, float f = 0.001f) { var u = getPstr(getDetailedInfo()[1]); sV('I', u, iEF() ? (IsW ? u : f) : 0, pv); }
             public override void getPCvar(dyDisplayableVariable pv)
@@ -60,21 +60,21 @@ namespace IngameScript
                 var M = getPstr(dilist[1]);
                 var C = iEF() ? getPstr(dilist[2]) : 0;
                 pv.aV('I', M, C);
-                vci.M = M;
-                vci.C = C;
+                vci.Max = M;
+                vci.Current = C;
             }
         }
         //Ei
         public abstract class dyBlockPowerProducer : dyBlockFunctional
         {
-            VC vo; VC vm;
+            GaugeValue vo; GaugeValue vm;
             public dyBlockPowerProducer() { vm = getVC('M'); vo = getVC('E'); }
             public override void getPCvar(dyDisplayableVariable pv) { var p = (IMyPowerProducer)tb; sV('M', p.MaxOutput, iEF() ? p.MaxOutput : 0, pv); sV('E', iEF() ? p.MaxOutput : 0, p.CurrentOutput, pv); }
         }
         //Es
         public abstract class dyBlockPowerStorage : dyBlockPowerProducer
         {
-            public VC vs;
+            public GaugeValue vs;
             public dyBlockPowerStorage() { vs = getVC('S'); }
             public void aRS(double t) { if (iEF()) rsp += t; }
         }

@@ -15,9 +15,9 @@ namespace IngameScript
         //A
         public abstract class dyAmount : dyBlockDisplayable
         {
-            public VC amountVC;
-            public void addAmountVC(Func<double, string> f, string field = "@fAm") { amountVC = new VC('A', field, f); amountVC.addm(MDIs); vcl.Add(amountVC); }
-            public override int CompareTo(dyBlockDisplayable other) { if (sortColumn.StartsWith(SortAmount)) { dyAmount oi = other as dyAmount; if (oi.amountVC.C == amountVC.C) return 0; if (sortColumn.EndsWith(SortBack)) return oi.amountVC.C > amountVC.C ? -1 : 1; else return oi.amountVC.C > amountVC.C ? 1 : -1; } return base.CompareTo(other); }
+            public GaugeValue amountVC;
+            public void addAmountVC(Func<double, string> f, string field = "@fAm") { amountVC = new GaugeValue('A', field, f); amountVC.AddFieldsTo(MDIs); vcl.Add(amountVC); }
+            public override int CompareTo(dyBlockDisplayable other) { if (sortColumn.StartsWith(SortAmount)) { dyAmount oi = other as dyAmount; if (oi.amountVC.Current == amountVC.Current) return 0; if (sortColumn.EndsWith(SortBack)) return oi.amountVC.Current > amountVC.Current ? -1 : 1; else return oi.amountVC.Current > amountVC.Current ? 1 : -1; } return base.CompareTo(other); }
         }
         static List<dyCargouse> cargouseList = new List<dyCargouse>();
         class dyCargouse : dyAmount
@@ -31,11 +31,11 @@ namespace IngameScript
             }
             public void setUse(float current, float max)
             {
-                if (current != amountVC.C || max != amountVC.M)
+                if (current != amountVC.Current || max != amountVC.Max)
                 {
                     changeNeed(ChangeType.Cargouse_change_amount);
-                    amountVC.C = current;
-                    amountVC.M = max;
+                    amountVC.Current = current;
+                    amountVC.Max = max;
                     Display();
                 }
             }
@@ -79,31 +79,31 @@ namespace IngameScript
                 }
                 else aF = FormatDouble;
                 addAmountVC(aF);
-                amountVC.C = -1;
+                amountVC.Current = -1;
                 changeNeed(ChangeType.Inventar_add);
                 ig = iig;
                 MDIs.Add("@fQ", q);
                 sM("@fAmM", 0, pW);
                 sM("@fAmV", 0, pW);
             }
-            public double getAmount() { return amountVC.C; }
+            public double getAmount() { return amountVC.Current; }
             public override void Display()
             {
                 var qu = sy.ass;
                 q.sT(qu == 0 ? (sy.pmax != 0 ? "--- idle ---" : " ") : aF(qu));
-                double ma = amountVC.M, oa = amountVC.C; amountVC.M = sy.max;
-                amountVC.C = sy.GetAmount(ig);
-                if (oa == amountVC.C && ma == amountVC.M) return;
-                if (amountVC.C == 0 ^ oa == 0)
+                double ma = amountVC.Max, oa = amountVC.Current; amountVC.Max = sy.max;
+                amountVC.Current = sy.GetAmount(ig);
+                if (oa == amountVC.Current && ma == amountVC.Max) return;
+                if (amountVC.Current == 0 ^ oa == 0)
                 {
                     changeNeed(ChangeType.Inventar_change_null);
                 }
-                string oas = amountVC.mC.text;
-                amountVC.calc();
-                if (oas != amountVC.mC.text)
+                string oas = amountVC.CurrentItem.text;
+                amountVC.UpdateFields();
+                if (oas != amountVC.CurrentItem.text)
                 {
-                    av = sy.GetVolume(amountVC.C);
-                    am = sy.GetMass(amountVC.C);
+                    av = sy.GetVolume(amountVC.Current);
+                    am = sy.GetMass(amountVC.Current);
                     sT("@fAmV", FormatVolume(av));
                     sM("@fAmM", am);
                     changeNeed(ChangeType.Inventar_change_amount);
@@ -115,13 +115,13 @@ namespace IngameScript
         class IPrio : dyAmount
         {
             public string type;
-            IPrio(string tstr, int pr = 0) { setName(tstr); type = tstr; addAmountVC(FormatDouble); amountVC.C = pr; amountVC.M = 100; changeNeed(ChangeType.Ingotprio_add); }
+            IPrio(string tstr, int pr = 0) { setName(tstr); type = tstr; addAmountVC(FormatDouble); amountVC.Current = pr; amountVC.Max = 100; changeNeed(ChangeType.Ingotprio_add); }
             public void setPrio(int newIngotprio)
             {
                 del = false;
-                if (newIngotprio == 0 || amountVC.C != newIngotprio)
+                if (newIngotprio == 0 || amountVC.Current != newIngotprio)
                 {
-                    amountVC.C = newIngotprio;
+                    amountVC.Current = newIngotprio;
                     changeNeed(newIngotprio == 0 ? ChangeType.Ingotprio_set_null : ChangeType.Ingotprio_change_amount);
                 }
             }

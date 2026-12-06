@@ -27,7 +27,7 @@ namespace IngameScript
                 float nwaf = 0;
                 if (bs.Contains("Hydroponics"))
                 {
-                    waf = (float)((gi.volume.C / 1000) / 56.9f) * 12.5f;
+                    waf = (float)((gi.volume.Current / 1000) / 56.9f) * 12.5f;
                     ws = waf == 0 ? "" : "AlgaeSoy";
                 }
                 else
@@ -39,7 +39,7 @@ namespace IngameScript
                 }
                 if (raff.IsProducing)
                 {
-                    fertig = 100 - (int)((gi.volume.C * 100) / gi.volume.M);
+                    fertig = 100 - (int)((gi.volume.Current * 100) / gi.volume.Max);
                     sT("@fWM", "Producing");
                     if (oiil.Count > 0 && oiil.ContainsKey(ws)) oiil[ws].of++;
                 }
